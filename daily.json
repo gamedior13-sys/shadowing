@@ -1,0 +1,98 @@
+{
+ "updated": "2026-12-07",
+ "lessons": [
+  {
+   "date": "2026-12-07",
+   "level": "A2",
+   "topic": "Thứ hai đầu tuần",
+   "s": [
+    [
+     "Today is Monday, a new week.",
+     "Hôm nay là thứ hai, một tuần mới."
+    ],
+    [
+     "I feel a little tired this morning.",
+     "Sáng nay tôi thấy hơi mệt."
+    ],
+    [
+     "A strong coffee will help me wake up.",
+     "Một ly cà phê đậm sẽ giúp tôi tỉnh táo."
+    ],
+    [
+     "I have many emails to read.",
+     "Tôi có nhiều email cần đọc."
+    ],
+    [
+     "I will start with the easy ones.",
+     "Tôi sẽ bắt đầu với những cái dễ."
+    ],
+    [
+     "Let's have a good week.",
+     "Chúc một tuần tốt lành."
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "level": "B1",
+   "topic": "Bắt đầu tuần mới",
+   "s": [
+    [
+     "Mondays are always busy after a long weekend.",
+     "Thứ hai luôn bận sau cuối tuần dài."
+    ],
+    [
+     "I usually start by checking the tickets from Saturday.",
+     "Tôi thường bắt đầu bằng việc kiểm tra ticket từ thứ bảy."
+    ],
+    [
+     "Most of them are simple questions about reports.",
+     "Phần lớn là câu hỏi đơn giản về báo cáo."
+    ],
+    [
+     "One customer says the app keeps logging him out.",
+     "Một khách nói app cứ tự đăng xuất."
+    ],
+    [
+     "I'll ask him which phone he's using.",
+     "Tôi sẽ hỏi anh ấy đang dùng điện thoại gì."
+    ],
+    [
+     "By lunchtime, the list should be much shorter.",
+     "Đến trưa, danh sách sẽ ngắn hơn nhiều."
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-07",
+   "level": "B2",
+   "topic": "Ưu tiên công việc",
+   "s": [
+    [
+     "When everything feels urgent, nothing actually gets finished.",
+     "Khi việc gì cũng gấp, thực ra chẳng việc gì xong."
+    ],
+    [
+     "I start each week by sorting tasks by impact rather than by noise.",
+     "Tôi bắt đầu mỗi tuần bằng việc xếp việc theo tác động chứ không theo độ ồn ào."
+    ],
+    [
+     "A problem that blocks many users comes before a request from one person.",
+     "Lỗi chặn nhiều người dùng đứng trước yêu cầu của một người."
+    ],
+    [
+     "I also leave some space in my schedule for surprises.",
+     "Tôi cũng chừa chỗ trong lịch cho việc bất ngờ."
+    ],
+    [
+     "Explaining these priorities openly helps customers accept a short wait.",
+     "Giải thích rõ ưu tiên giúp khách chấp nhận chờ một chút."
+    ],
+    [
+     "Clear priorities make the whole team calmer.",
+     "Ưu tiên rõ ràng giúp cả đội bình tĩnh hơn."
+    ]
+   ]
+  }
+ ]
+}
