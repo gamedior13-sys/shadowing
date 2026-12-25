@@ -3,9 +3,9 @@
 <radialGradient id="f" cx=".38" cy=".25" r=".85"><stop offset="0" stop-color="#ffc77d"/><stop offset=".6" stop-color="#f9a54a"/><stop offset="1" stop-color="#ee8a2e"/></radialGradient>
 <linearGradient id="p" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff7fb8"/><stop offset="1" stop-color="#e8317f"/></linearGradient></defs>
 <rect width="512" height="512" rx="112" fill="url(#b)"/>
-<g fill="#fff"><circle cx="70" cy="96" r="9" opacity=".8"/><circle cx="446" cy="70" r="7" opacity=".8"/><path d="M446 128l7 17 17 7-17 7-7 17-7-17-17-7 17-7z" fill="#ffe45c"/><path d="M64 398l8 20 20 8-20 8-8 20-8-20-20-8 20-8z" fill="#ffe45c"/></g>
-<g transform="translate(256 272) scale(1.2) translate(-256 -272)" stroke-linejoin="round" stroke-linecap="round">
-<g fill="none" stroke="#fff" stroke-width="15" opacity=".92"><path d="M448 236q22 40 0 80"/><path d="M64 236q-22 40 0 80"/></g>
+<path d="M58 300l9 23 23 9-23 9-9 23-9-23-23-9 23-9zM462 330l7 18 18 7-18 7-7 18-7-18-18-7 18-7z" fill="#ffe45c"/>
+<g transform="translate(256 256) scale(1.0) translate(-256 -256)" stroke-linejoin="round" stroke-linecap="round">
+<g transform="translate(256 374) scale(.83) translate(-256 -272)">
 <g stroke="#7a3d14" stroke-width="13"><path d="M126 222 118 96q2-16 17-9l92 60z" fill="url(#f)"/><path d="M386 222l8-126q-2-16-17-9l-92 60z" fill="url(#f)"/></g>
 <path d="M146 176l-3-52 45 30z" fill="#ff9fb0"/><path d="M366 176l3-52-45 30z" fill="#ff9fb0"/>
 <ellipse cx="256" cy="284" rx="160" ry="142" fill="url(#f)" stroke="#7a3d14" stroke-width="13"/>
@@ -17,4 +17,6 @@
 <ellipse cx="164" cy="324" rx="24" ry="15" fill="#ff7d93" opacity=".75"/><ellipse cx="348" cy="324" rx="24" ry="15" fill="#ff7d93" opacity=".75"/>
 <ellipse cx="256" cy="344" rx="76" ry="56" fill="#fff4e2"/>
 <path d="M210 334q46 16 92 0-4 60-46 60t-46-60z" fill="#a8233f" stroke="#3a1c1a" stroke-width="10"/><path d="M229 378q27-26 54 0-10 14-27 14t-27-14z" fill="#ff8198"/>
-<path d="M240 304h32q-4 18-16 18t-16-18z" fill="#3a1c1a"/></g></svg>
+<path d="M240 304h32q-4 18-16 18t-16-18z" fill="#3a1c1a"/></g>
+<path d="M84 22H428a46 46 0 0 1 46 46V162a46 46 0 0 1-46 46h-2q-2 32 18 52-44-8-66-52H84a46 46 0 0 1-46-46V68a46 46 0 0 1 46-46z" fill="#fff" stroke="#3b2a7a" stroke-width="12"/>
+<g fill="none" stroke-width="31"><path d="M92 170 138 60l46 110M108 134h60" stroke="#ff3d7f"/><path d="M228 60v110h36a29 29 0 0 0 0-58h-36M228 112h30a26 26 0 0 0 0-52h-30" stroke="#ff9d00"/><path d="M420 82C402 50 336 46 336 115s66 65 84 33" stroke="#00a8d6"/></g></g></svg>
