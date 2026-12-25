@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-07",
+ "updated": "2026-12-25",
  "lessons": [
   {
    "date": "2026-12-07",
@@ -91,6 +91,581 @@
     [
      "Clear priorities make the whole team calmer.",
      "Ưu tiên rõ ràng giúp cả đội bình tĩnh hơn."
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "level": "A2",
+   "topic": "Giáng sinh",
+   "s": [
+    [
+     "Merry Christmas to you and your family.",
+     "Chúc bạn và gia đình Giáng sinh vui vẻ."
+    ],
+    [
+     "The streets are full of bright lights.",
+     "Đường phố đầy ánh đèn rực rỡ."
+    ],
+    [
+     "My son wants to see the big tree.",
+     "Con trai tôi muốn xem cây thông lớn."
+    ],
+    [
+     "We take many photos near the church.",
+     "Chúng tôi chụp nhiều ảnh gần nhà thờ."
+    ],
+    [
+     "It is very crowded downtown tonight.",
+     "Tối nay trung tâm rất đông người."
+    ],
+    [
+     "We buy hot chocolate to stay warm.",
+     "Chúng tôi mua sô cô la nóng cho ấm."
+    ],
+    [
+     "Everyone goes home tired but happy.",
+     "Mọi người về nhà mệt nhưng vui."
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "level": "B1",
+   "topic": "Tiệc cuối năm công ty",
+   "s": [
+    [
+     "Our team is having a small party after work today.",
+     "Hôm nay sau giờ làm nhóm tôi có tiệc nhỏ."
+    ],
+    [
+     "Everyone brings one gift and picks another at random.",
+     "Mỗi người mang một món quà và bốc ngẫu nhiên món khác."
+    ],
+    [
+     "I spent an hour choosing something useful but not too expensive.",
+     "Tôi mất một tiếng chọn món hữu ích mà không quá đắt."
+    ],
+    [
+     "My manager gave a short speech and thanked the whole team.",
+     "Quản lý phát biểu ngắn và cảm ơn cả nhóm."
+    ],
+    [
+     "We closed more support tickets this year than ever before.",
+     "Năm nay chúng tôi xử lý nhiều ticket hơn bao giờ hết."
+    ],
+    [
+     "After dinner, some people started singing karaoke in the meeting room.",
+     "Ăn xong, vài người bắt đầu hát karaoke trong phòng họp."
+    ],
+    [
+     "It was a simple evening, but I really enjoyed it.",
+     "Buổi tối đơn giản thôi nhưng tôi rất thích."
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-25",
+   "level": "B2",
+   "topic": "Trực hỗ trợ ngày lễ",
+   "s": [
+    [
+     "Somebody always has to cover the support line during the holidays.",
+     "Dịp lễ lúc nào cũng phải có người trực hỗ trợ."
+    ],
+    [
+     "This year we agreed on a rotation so that nobody works two days in a row.",
+     "Năm nay chúng tôi chia ca để không ai phải trực hai ngày liền."
+    ],
+    [
+     "Most requests can wait, but a blocked sales order needs attention right away.",
+     "Phần lớn yêu cầu có thể chờ, nhưng đơn hàng bị kẹt thì phải xử lý ngay."
+    ],
+    [
+     "We wrote a short checklist to help the person on duty decide what is urgent.",
+     "Chúng tôi viết danh sách ngắn giúp người trực xác định việc nào gấp."
+    ],
+    [
+     "If the problem goes beyond the checklist, they call the technical lead directly.",
+     "Nếu vấn đề vượt ngoài danh sách, họ gọi thẳng trưởng nhóm kỹ thuật."
+    ],
+    [
+     "Customers were told in advance, which kept their expectations realistic.",
+     "Khách hàng được báo trước nên kỳ vọng cũng thực tế hơn."
+    ],
+    [
+     "As a result, the holidays have been surprisingly calm so far.",
+     "Nhờ vậy, kỳ nghỉ đến giờ yên ắng đến bất ngờ."
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "level": "A2",
+   "topic": "Dọn nhà cuối năm",
+   "s": [
+    [
+     "Today we clean the whole house together.",
+     "Hôm nay cả nhà cùng dọn nhà."
+    ],
+    [
+     "I wipe the windows with an old towel.",
+     "Tôi lau cửa sổ bằng chiếc khăn cũ."
+    ],
+    [
+     "My wife puts old clothes in a box.",
+     "Vợ tôi bỏ quần áo cũ vào thùng."
+    ],
+    [
+     "Our son finds his lost toy car.",
+     "Con trai tìm thấy chiếc xe đồ chơi bị mất."
+    ],
+    [
+     "There is so much dust under the bed.",
+     "Dưới gầm giường nhiều bụi quá."
+    ],
+    [
+     "We give some books to our neighbors.",
+     "Chúng tôi tặng vài quyển sách cho hàng xóm."
+    ],
+    [
+     "Now the living room looks much bigger.",
+     "Giờ phòng khách trông rộng hơn hẳn."
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "level": "B1",
+   "topic": "Đi siêu thị cuối tuần",
+   "s": [
+    [
+     "The supermarket gets really busy on Saturday afternoons.",
+     "Siêu thị rất đông vào chiều thứ bảy."
+    ],
+    [
+     "I always make a list so I don't buy too much.",
+     "Tôi luôn viết danh sách để không mua quá nhiều."
+    ],
+    [
+     "My wife checks the dates on the milk and yogurt.",
+     "Vợ tôi kiểm tra hạn dùng của sữa và sữa chua."
+    ],
+    [
+     "There was a long line, so we used the self checkout.",
+     "Xếp hàng dài nên chúng tôi dùng quầy tự thanh toán."
+    ],
+    [
+     "The machine didn't read one of the labels correctly.",
+     "Máy đọc sai một cái nhãn."
+    ],
+    [
+     "A staff member came over and fixed it in a few seconds.",
+     "Một nhân viên tới sửa trong vài giây."
+    ],
+    [
+     "We still forgot the one thing we came to buy.",
+     "Vậy mà chúng tôi vẫn quên đúng món cần mua."
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "level": "B2",
+   "topic": "Thương lượng với nhà phân phối",
+   "s": [
+    [
+     "One of our distributors asked for a larger discount before the new year.",
+     "Một nhà phân phối xin chiết khấu cao hơn trước năm mới."
+    ],
+    [
+     "Rather than refusing immediately, we looked at their orders over the past six months.",
+     "Thay vì từ chối ngay, chúng tôi xem lại đơn hàng của họ sáu tháng qua."
+    ],
+    [
+     "Their volume had grown steadily, although their payments were often a week late.",
+     "Sản lượng tăng đều, dù họ thường thanh toán trễ một tuần."
+    ],
+    [
+     "So we offered a better rate on the condition that invoices are paid on time.",
+     "Vì vậy chúng tôi đưa mức tốt hơn với điều kiện trả hóa đơn đúng hạn."
+    ],
+    [
+     "They hesitated at first, but the numbers made the benefit obvious.",
+     "Ban đầu họ do dự, nhưng con số cho thấy rõ lợi ích."
+    ],
+    [
+     "Both sides left the meeting feeling that they had gained something.",
+     "Cả hai bên rời cuộc họp đều thấy mình được lợi."
+    ],
+    [
+     "A fair agreement usually lasts longer than a quick win.",
+     "Thỏa thuận công bằng thường bền hơn một chiến thắng chớp nhoáng."
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "level": "A2",
+   "topic": "Chủ nhật ở công viên",
+   "s": [
+    [
+     "We go to the park after breakfast.",
+     "Ăn sáng xong chúng tôi ra công viên."
+    ],
+    [
+     "My son rides his bike very fast.",
+     "Con trai tôi đạp xe rất nhanh."
+    ],
+    [
+     "Some old people are dancing near the lake.",
+     "Vài người lớn tuổi đang nhảy gần hồ."
+    ],
+    [
+     "I sit under a tree and read.",
+     "Tôi ngồi dưới gốc cây đọc sách."
+    ],
+    [
+     "A small dog runs after a red ball.",
+     "Một chú chó nhỏ chạy theo quả bóng đỏ."
+    ],
+    [
+     "We share some fruit and cold water.",
+     "Chúng tôi chia nhau trái cây và nước mát."
+    ],
+    [
+     "It is a slow and peaceful morning.",
+     "Một buổi sáng chậm rãi và yên bình."
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "level": "B1",
+   "topic": "Chuẩn bị cho tuần mới",
+   "s": [
+    [
+     "On Sunday evening I like to prepare for the week ahead.",
+     "Tối chủ nhật tôi thích chuẩn bị cho tuần tới."
+    ],
+    [
+     "I look at my calendar and mark the important meetings.",
+     "Tôi xem lịch và đánh dấu các cuộc họp quan trọng."
+    ],
+    [
+     "Then I iron a few shirts while listening to a podcast.",
+     "Rồi tôi ủi vài chiếc áo trong lúc nghe podcast."
+    ],
+    [
+     "Cooking extra food today saves me time on busy days.",
+     "Nấu dư đồ ăn hôm nay giúp tôi đỡ tốn giờ vào ngày bận."
+    ],
+    [
+     "I also charge my headphones so they are ready for the morning.",
+     "Tôi cũng sạc tai nghe để sáng mai dùng luôn."
+    ],
+    [
+     "My phone stays in another room after ten o'clock.",
+     "Sau mười giờ, điện thoại tôi để ở phòng khác."
+    ],
+    [
+     "These small steps make Monday feel a lot easier.",
+     "Những việc nhỏ này làm thứ hai nhẹ nhàng hơn nhiều."
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "level": "B2",
+   "topic": "Nhìn lại một năm",
+   "s": [
+    [
+     "Before setting new goals, I like to look back at what actually happened this year.",
+     "Trước khi đặt mục tiêu mới, tôi thích nhìn lại những gì thật sự đã diễn ra."
+    ],
+    [
+     "Some plans failed completely, while others worked better than I had imagined.",
+     "Có kế hoạch thất bại hẳn, có cái lại tốt hơn tôi tưởng."
+    ],
+    [
+     "The biggest lesson was that progress rarely feels like progress at the time.",
+     "Bài học lớn nhất là lúc đang tiến bộ ta hiếm khi thấy mình tiến bộ."
+    ],
+    [
+     "Reading my old notes reminded me how nervous I used to be before client calls.",
+     "Đọc lại ghi chú cũ, tôi nhớ mình từng hồi hộp thế nào trước khi gọi khách."
+    ],
+    [
+     "Now those conversations feel routine, even when the topic is difficult.",
+     "Giờ những cuộc nói chuyện đó thành bình thường, kể cả khi chủ đề khó."
+    ],
+    [
+     "I also noticed that my best ideas came after I had rested properly.",
+     "Tôi cũng nhận ra ý tưởng hay nhất đến sau khi được nghỉ ngơi đủ."
+    ],
+    [
+     "Next year I want to protect that quiet time more carefully.",
+     "Năm sau tôi muốn giữ khoảng thời gian yên tĩnh đó kỹ hơn."
+    ]
+   ]
+  }
+ ],
+ "listen": [
+  {
+   "date": "2026-12-25",
+   "topic": "Ngày lễ và quà tặng",
+   "s": [
+    [
+     "Merry Christmas, everyone!",
+     "Chúc mọi người Giáng sinh vui vẻ!"
+    ],
+    [
+     "This is for you.",
+     "Cái này tặng bạn."
+    ],
+    [
+     "You shouldn't have!",
+     "Bạn bày vẽ quá!"
+    ],
+    [
+     "Can I open it now?",
+     "Tôi mở ra luôn được không?"
+    ],
+    [
+     "It's exactly what I wanted.",
+     "Đúng món tôi muốn luôn."
+    ],
+    [
+     "I hope you like it.",
+     "Mong là bạn thích."
+    ],
+    [
+     "Who gave you that?",
+     "Ai tặng bạn cái đó vậy?"
+    ],
+    [
+     "Do you have any plans for tonight?",
+     "Tối nay bạn có kế hoạch gì không?"
+    ],
+    [
+     "Come over to our place.",
+     "Qua nhà chúng tôi chơi đi."
+    ],
+    [
+     "Make yourself at home.",
+     "Cứ tự nhiên như ở nhà nhé."
+    ],
+    [
+     "Let me take a picture of you two.",
+     "Để tôi chụp cho hai bạn một tấm."
+    ],
+    [
+     "Say cheese!",
+     "Cười lên nào!"
+    ],
+    [
+     "The music is a bit loud.",
+     "Nhạc hơi to."
+    ],
+    [
+     "Let's make a toast.",
+     "Cùng nâng ly nào."
+    ],
+    [
+     "I'm full, but it's delicious.",
+     "Tôi no rồi, nhưng ngon thật."
+    ],
+    [
+     "Thanks for having us.",
+     "Cảm ơn đã mời chúng tôi."
+    ],
+    [
+     "Do you need help cleaning up?",
+     "Bạn cần phụ dọn dẹp không?"
+    ],
+    [
+     "Get home safely.",
+     "Về nhà cẩn thận nhé."
+    ],
+    [
+     "Text me when you get there.",
+     "Tới nơi nhắn tôi nhé."
+    ],
+    [
+     "That was a wonderful night.",
+     "Một buổi tối tuyệt vời."
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-26",
+   "topic": "Quán cà phê",
+   "s": [
+    [
+     "What can I get you?",
+     "Bạn dùng gì ạ?"
+    ],
+    [
+     "One iced coffee, please.",
+     "Cho tôi một cà phê đá."
+    ],
+    [
+     "For here or to go?",
+     "Bạn uống ở đây hay mang đi?"
+    ],
+    [
+     "Less sugar, please.",
+     "Cho ít đường thôi."
+    ],
+    [
+     "Is there an outlet near here?",
+     "Gần đây có ổ cắm điện không?"
+    ],
+    [
+     "What's the wifi password?",
+     "Mật khẩu wifi là gì vậy?"
+    ],
+    [
+     "Let's sit by the window.",
+     "Ngồi cạnh cửa sổ đi."
+    ],
+    [
+     "It's on me today.",
+     "Hôm nay tôi mời."
+    ],
+    [
+     "Could you turn down the air conditioner?",
+     "Bạn chỉnh máy lạnh nhỏ lại được không?"
+    ],
+    [
+     "I think this isn't my order.",
+     "Hình như đây không phải món tôi gọi."
+    ],
+    [
+     "Sorry, I'll fix that right away.",
+     "Xin lỗi, tôi đổi lại ngay ạ."
+    ],
+    [
+     "How late are you open?",
+     "Quán mở cửa đến mấy giờ?"
+    ],
+    [
+     "Can I get a refill?",
+     "Cho tôi thêm một ly nữa được không?"
+    ],
+    [
+     "This place is so cozy.",
+     "Chỗ này ấm cúng ghê."
+    ],
+    [
+     "I come here all the time.",
+     "Tôi tới đây suốt."
+    ],
+    [
+     "Do you mind if I join you?",
+     "Tôi ngồi cùng được không?"
+    ],
+    [
+     "Watch out, it's hot.",
+     "Cẩn thận, nóng đấy."
+    ],
+    [
+     "I spilled my drink.",
+     "Tôi làm đổ nước rồi."
+    ],
+    [
+     "Could I have some tissues?",
+     "Cho tôi xin ít khăn giấy."
+    ],
+    [
+     "Let's stay a little longer.",
+     "Ngồi thêm chút nữa đi."
+    ]
+   ]
+  },
+  {
+   "date": "2026-12-27",
+   "topic": "Nói chuyện với con",
+   "s": [
+    [
+     "Time to wake up, sleepyhead.",
+     "Dậy thôi, mèo lười."
+    ],
+    [
+     "Did you brush your teeth?",
+     "Con đánh răng chưa?"
+    ],
+    [
+     "Put on your shoes, please.",
+     "Con mang giày vào đi."
+    ],
+    [
+     "What did you learn at school?",
+     "Hôm nay ở trường con học gì?"
+    ],
+    [
+     "That's very kind of you.",
+     "Con tốt bụng quá."
+    ],
+    [
+     "Share it with your friend.",
+     "Chia cho bạn con nhé."
+    ],
+    [
+     "Don't run near the road.",
+     "Đừng chạy gần đường."
+    ],
+    [
+     "Hold my hand.",
+     "Nắm tay ba nào."
+    ],
+    [
+     "Are you thirsty?",
+     "Con khát không?"
+    ],
+    [
+     "Finish your vegetables first.",
+     "Ăn hết rau trước đã."
+    ],
+    [
+     "Can you try one more time?",
+     "Con thử lại lần nữa nhé?"
+    ],
+    [
+     "I knew you could do it!",
+     "Ba biết là con làm được mà!"
+    ],
+    [
+     "Let's read a story.",
+     "Mình đọc truyện nhé."
+    ],
+    [
+     "Put your toys away.",
+     "Cất đồ chơi đi con."
+    ],
+    [
+     "Did you finish your homework?",
+     "Con làm xong bài tập chưa?"
+    ],
+    [
+     "Tell me what happened.",
+     "Kể ba nghe chuyện gì xảy ra nào."
+    ],
+    [
+     "It's okay to make mistakes.",
+     "Làm sai cũng không sao."
+    ],
+    [
+     "Give me a hug.",
+     "Ôm ba một cái nào."
+    ],
+    [
+     "Five more minutes, then bed.",
+     "Năm phút nữa rồi đi ngủ nhé."
+    ],
+    [
+     "Good night, I love you.",
+     "Ngủ ngon, ba yêu con."
     ]
    ]
   }
