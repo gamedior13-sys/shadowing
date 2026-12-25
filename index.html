@@ -39,7 +39,7 @@ h1 .echo{display:block;color:var(--model);opacity:.35;font-weight:700;margin-top
 .streak{text-align:right;font-size:.85rem;color:var(--muted)}
 .streak b{display:block;font-size:1.6rem;color:var(--ink);line-height:1}
 nav.tabs{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:16px}
-nav.tabs button{flex:1;border:0;background:transparent;color:var(--muted);font:600 .92rem var(--sans);padding:9px 6px;border-radius:9px;cursor:pointer}
+nav.tabs button{flex:1 1 auto;white-space:nowrap;border:0;background:transparent;color:var(--muted);font:600 .86rem var(--sans);padding:9px 4px;border-radius:9px;cursor:pointer}
 nav.tabs button[aria-selected="true"]{background:var(--ink);color:var(--bg)}
 [hidden]{display:none!important}
 .panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px}
@@ -122,6 +122,41 @@ table.board td:nth-child(3),table.board td:nth-child(4),table.board th:nth-child
 .bsent{font-family:var(--serif);font-size:1rem;line-height:1.35;display:inline}
 .bsent .w{border-radius:3px;padding:0 1px}
 .bsent .w.ok{color:var(--ok)} .bsent .w.miss{background:var(--miss-soft);color:var(--miss)}
+/* game */
+#gBar{display:grid;gap:6px;width:100%;text-align:left;font:inherit;color:inherit;background:none;border:0;padding:2px 4px 14px;cursor:pointer}
+#gBar:focus-visible,.lnk:focus-visible,.row input:focus-visible{outline:3px solid var(--model);outline-offset:2px;border-radius:6px}
+.gt,.rk,.hs{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
+.rk{align-items:center;margin-bottom:8px}.rk h2{margin:0}
+.xu{font-size:1.4rem;font-weight:800;color:var(--you);white-space:nowrap}
+.qb{display:block;height:7px;background:var(--line);border-radius:6px;overflow:hidden}
+.qb i{display:block;height:100%;background:var(--model);border-radius:6px;transition:width .4s}
+.q{display:flex;gap:12px;align-items:center;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}
+.q .btn{flex:none;padding:8px 12px;font-size:.88rem}
+.qt{flex:1;min-width:0}.qt b,.qt small{display:block;overflow-wrap:anywhere}.qt .qb{margin-top:7px}.qr{text-align:right;flex:none}.qr small{display:block}
+.q.got .qb i{background:var(--ok)}
+.chest{display:flex;gap:14px;align-items:center;margin-top:16px}
+.chest svg{flex:none;fill:var(--line)}.chest .lock{fill:var(--muted)}
+.chest.ready .lid,.chest.ready .box{fill:var(--you)}.chest.ready .lock{fill:var(--surface)}
+.chest.ready svg{animation:wob 1.6s ease-in-out infinite}
+@keyframes wob{0%,70%,100%{transform:none}77%{transform:rotate(-5deg)}84%{transform:rotate(5deg)}91%{transform:rotate(-3deg)}}
+.lnk{border:0;background:none;color:var(--miss);font:inherit;text-decoration:underline;padding:6px 0;cursor:pointer}
+.row input{min-width:0;flex:1 1 150px;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:1rem var(--sans);padding:10px 12px;min-height:44px}
+.row input[type=number]{flex:0 1 100px}
+.bdg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bdg div{border:1.5px dashed var(--line);border-radius:11px;padding:10px 12px;color:var(--muted)}
+.bdg b,.bdg small{display:block}.bdg .on{border:1.5px solid var(--you);background:var(--you-soft);color:var(--ink)}
+.hs{padding:5px 0}
+.sw{display:inline-block;width:14px;height:14px;border-radius:50%;margin-right:8px;vertical-align:-2px;background:#2442C9}
+.sw[data-sw=forest]{background:#17694A}.sw[data-sw=sunset]{background:#A8401C}
+.gain{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:10px 0;color:var(--you)}.gain b{font-size:1.15rem}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translate(-50%,30px);opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);font-weight:600;font-size:.92rem;padding:11px 18px;border-radius:12px;width:max-content;max-width:calc(100vw - 32px);transition:.25s;z-index:40}
+#toast.on{opacity:1;transform:translate(-50%,0)}
+:root[data-skin=forest]{--model:#17694A;--model-soft:#D5ECDF;--you:#8A5A00;--you-soft:#F6E6C4}
+:root[data-skin=sunset]{--model:#A8401C;--model-soft:#FBE0D3;--you:#6B3FA0;--you-soft:#E8DDF6}
+@media (prefers-color-scheme:dark){
+:root[data-skin=forest]{--model:#4FB98A;--model-soft:#17382A;--you:#E0AE4A;--you-soft:#42330F}
+:root[data-skin=sunset]{--model:#F08A5D;--model-soft:#4A2415;--you:#BD9BEE;--you-soft:#33234D}}
+@media (prefers-reduced-motion:reduce){.chest.ready svg{animation:none}.qb i,#toast{transition:none}}
 /* pocket */
 #pocket{position:fixed;inset:0;z-index:50;background:#000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;padding:env(safe-area-inset-top,0px) 24px env(safe-area-inset-bottom,0px);touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent}
 #pkPhase{font:700 1.1rem var(--sans);color:#4d4d4d;text-align:center;min-height:1.5em}
@@ -140,6 +175,7 @@ table.board td:nth-child(3),table.board td:nth-child(4),table.board th:nth-child
 
   <nav class="tabs" role="tablist">
     <button role="tab" aria-selected="true" data-tab="practice">Luyện</button>
+    <button role="tab" aria-selected="false" data-tab="quest">Nhiệm vụ</button>
     <button role="tab" aria-selected="false" data-tab="progress">Tiến bộ</button>
     <button role="tab" aria-selected="false" data-tab="settings">Cài đặt</button>
   </nav>
@@ -147,6 +183,7 @@ table.board td:nth-child(3),table.board td:nth-child(4),table.board th:nth-child
   <!-- PRACTICE -->
   <section id="tab-practice">
     <div id="startView">
+      <button id="gBar" type="button" aria-label="Mở nhiệm vụ và phần thưởng"></button>
       <div class="warn" id="crashBox" hidden style="margin:0 0 14px"><p id="crashMsg" style="margin:0 0 8px"></p><button class="btn ghost" id="crashHide" style="min-height:38px;padding:4px 14px">Đã hiểu</button></div>
       <div class="panel">
         <h2 id="lessonTitle">Bài hôm nay</h2>
@@ -171,6 +208,18 @@ table.board td:nth-child(3),table.board td:nth-child(4),table.board th:nth-child
         </div>
         <p class="load" id="modelState"></p>
         <p class="err" id="startErr" hidden></p>
+      </div>
+      <div class="panel">
+        <h2>Nghe hằng ngày</h2>
+        <p class="muted small" id="lsMeta"></p>
+        <p class="small">Câu giao tiếp ngắn, phát liên tục: nghe 1×, nghe chậm, nghĩa tiếng Việt, nghe lại, rồi <b>bạn nói lại</b> vào micro để chấm điểm.</p>
+        <div class="opt" style="border-bottom:0"><span>Số câu mỗi lượt</span><div class="seg" data-opt="listenN"><button data-v="10">10</button><button data-v="20">20</button><button data-v="40">40</button></div></div>
+        <div class="row">
+          <button class="btn you" id="lsPocket">Nghe và bỏ túi</button>
+          <button class="btn model" id="lsGo">Bắt đầu nghe</button>
+          <button class="btn ghost" id="lsBoard" hidden>Xem bảng điểm</button>
+          <button class="btn you" id="lsPending" hidden></button>
+        </div>
       </div>
       <div class="panel">
         <h2>Luyện đoạn văn của bạn</h2>
@@ -203,6 +252,9 @@ table.board td:nth-child(3),table.board td:nth-child(4),table.board th:nth-child
     <div id="summary" hidden></div>
   </section>
 
+  <!-- QUESTS -->
+  <section id="tab-quest" hidden><div id="questPanel"></div></section>
+
   <!-- PROGRESS -->
   <section id="tab-progress" hidden><div class="panel" id="progressPanel"></div></section>
 
@@ -226,7 +278,7 @@ table.board td:nth-child(3),table.board td:nth-child(4),table.board th:nth-child
       <h2>Nhận giọng nói</h2>
       <div class="opt"><span>Bộ nhận giọng<small class="muted">"Trên máy" giữ micro mở cả buổi, không làm tai nghe Bluetooth chập chờn</small></span></div>
       <div class="seg" data-opt="engine" style="width:100%;display:flex"><button data-v="tiny" style="flex:1">Trên máy · nhanh<br><small>~40MB</small></button><button data-v="base" style="flex:1">Trên máy · chính xác<br><small>~80MB</small></button><button data-v="browser" style="flex:1">Trình duyệt<br><small>không tải</small></button></div>
-      <div class="opt"><span>Lúc chấm điểm<small class="muted">"Sau 10 câu" chỉ ghi âm khi luyện rồi chấm một lượt, nhẹ máy hơn; nên dùng trên iPhone</small></span><div class="seg" data-opt="scoreWhen"><button data-v="live">Trong lúc luyện</button><button data-v="end">Sau 10 câu</button></div></div>
+      <div class="opt"><span>Lúc chấm điểm<small class="muted">"Sau cả bộ" chỉ ghi âm khi luyện rồi chấm một lượt, nhẹ máy hơn; nên dùng trên iPhone</small></span><div class="seg" data-opt="scoreWhen"><button data-v="live">Trong lúc luyện</button><button data-v="end">Sau cả bộ</button></div></div>
       <p class="load" id="engineState"></p>
       <div class="row"><button class="btn ghost" id="preload">Tải bộ nhận giọng ngay</button></div>
     </div>
@@ -253,6 +305,7 @@ table.board td:nth-child(3),table.board td:nth-child(4),table.board th:nth-child
   </section>
 </div>
 
+<div id="toast" role="status" aria-live="polite"></div>
 <div id="pocket" hidden role="dialog" aria-label="Màn hình đã khóa cảm ứng">
   <div id="pkPhase"></div>
   <svg id="pkRing" viewBox="0 0 100 100" aria-label="Giữ để mở khóa"><circle cx="50" cy="50" r="45" stroke="#1c1c1c"/><circle id="pkArc" cx="50" cy="50" r="45" stroke="#707070" stroke-dasharray="282.74" stroke-dashoffset="282.74" stroke-linecap="round" transform="rotate(-90 50 50)"/><text x="50" y="55" text-anchor="middle" font-size="14" font-weight="600" fill="#4d4d4d">Giữ</text></svg>
@@ -260,9 +313,10 @@ table.board td:nth-child(3),table.board td:nth-child(4),table.board th:nth-child
 </div>
 
 <script>
-const APP_VERSION="2.2";
+const APP_VERSION="2.4";
 const TF_URL="https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
 const MODELS={tiny:"Xenova/whisper-tiny.en",base:"Xenova/whisper-base.en"};
+const LISTEN_BANK=[["Hi, long time no see!","Chào, lâu rồi không gặp!","Chào hỏi"],["How was your day?","Ngày hôm nay của bạn thế nào?","Chào hỏi"],["I'm doing pretty well, thanks.","Tôi khá ổn, cảm ơn.","Chào hỏi"],["You look great today.","Hôm nay trông bạn tuyệt lắm.","Chào hỏi"],["What are you up to?","Bạn đang làm gì đấy?","Chào hỏi"],["Nothing much, just resting.","Không có gì, chỉ nghỉ ngơi thôi.","Chào hỏi"],["Say hi to your family for me.","Cho tôi gửi lời chào gia đình bạn nhé.","Chào hỏi"],["I have to go now.","Giờ tôi phải đi rồi.","Chào hỏi"],["Let's catch up again soon.","Sớm gặp lại nói chuyện nhé.","Chào hỏi"],["Take care of yourself.","Giữ gìn sức khỏe nhé.","Chào hỏi"],["Can you turn off the lights?","Bạn tắt đèn giúp được không?","Ở nhà"],["Someone is knocking on the door.","Có ai đó đang gõ cửa.","Ở nhà"],["I can't find my keys.","Tôi không tìm thấy chìa khóa.","Ở nhà"],["They're on the kitchen table.","Chúng ở trên bàn bếp.","Ở nhà"],["The washing machine is making a strange noise.","Máy giặt kêu lạ quá.","Ở nhà"],["Whose turn is it to wash the dishes?","Đến lượt ai rửa chén?","Ở nhà"],["I'll take out the trash.","Để tôi đi đổ rác.","Ở nhà"],["Please close the window, it's cold.","Đóng cửa sổ giúp, lạnh quá.","Ở nhà"],["We're out of milk again.","Lại hết sữa rồi.","Ở nhà"],["Let's order some food tonight.","Tối nay gọi đồ ăn đi.","Ở nhà"],["Are you hungry yet?","Bạn đói chưa?","Ăn uống"],["I'm starving.","Tôi đói lắm rồi.","Ăn uống"],["Could I see the menu, please?","Cho tôi xem thực đơn được không?","Ăn uống"],["I'll have the same as her.","Cho tôi món giống cô ấy.","Ăn uống"],["No ice for me, please.","Của tôi không đá nhé.","Ăn uống"],["It smells so good in here.","Ở đây thơm quá.","Ăn uống"],["Do you want to share a dessert?","Bạn muốn ăn chung món tráng miệng không?","Ăn uống"],["This is too salty for me.","Món này mặn quá với tôi.","Ăn uống"],["Could we have the bill, please?","Cho chúng tôi xin hóa đơn.","Ăn uống"],["Keep the change.","Không cần thối lại đâu.","Ăn uống"],["Where are you right now?","Bây giờ bạn đang ở đâu?","Đi lại"],["I'm stuck in traffic.","Tôi đang bị kẹt xe.","Đi lại"],["I'll be there in ten minutes.","Mười phút nữa tôi tới.","Đi lại"],["Should I take a taxi or a bus?","Tôi nên đi taxi hay xe buýt?","Đi lại"],["Please drop me off at the corner.","Cho tôi xuống ở góc đường nhé.","Đi lại"],["You just missed the last bus.","Bạn vừa lỡ chuyến xe buýt cuối.","Đi lại"],["Drive slowly, the road is wet.","Chạy chậm thôi, đường ướt đấy.","Đi lại"],["I need to fill up the tank.","Tôi cần đổ đầy xăng.","Đi lại"],["Is this seat taken?","Chỗ này có ai ngồi chưa?","Đi lại"],["We got a little lost.","Chúng tôi bị lạc một chút.","Đi lại"],["I'm running a bit late today.","Hôm nay tôi đến trễ một chút.","Công việc"],["Do you have a minute?","Bạn có rảnh một phút không?","Công việc"],["I'll get back to you soon.","Tôi sẽ trả lời bạn sớm.","Công việc"],["Who is in charge of this?","Ai phụ trách việc này?","Công việc"],["Let me write that down.","Để tôi ghi lại.","Công việc"],["The deadline is tomorrow morning.","Hạn chót là sáng mai.","Công việc"],["I'm almost done with it.","Tôi gần xong rồi.","Công việc"],["Can we move the meeting to Friday?","Dời cuộc họp sang thứ sáu được không?","Công việc"],["You did a great job.","Bạn làm tốt lắm.","Công việc"],["Let's call it a day.","Hôm nay làm tới đây thôi.","Công việc"],["I'm just looking around, thanks.","Tôi chỉ xem thôi, cảm ơn.","Mua sắm"],["Do you have this in black?","Cái này có màu đen không?","Mua sắm"],["Is there any discount today?","Hôm nay có giảm giá không?","Mua sắm"],["That's a really good deal.","Giá đó hời thật.","Mua sắm"],["It's a little tight on me.","Nó hơi chật với tôi.","Mua sắm"],["Where can I pay?","Tôi thanh toán ở đâu?","Mua sắm"],["I don't need a bag.","Tôi không cần túi.","Mua sắm"],["Can I return it if it doesn't fit?","Nếu không vừa tôi trả lại được không?","Mua sắm"],["Could you wrap it as a gift?","Bạn gói quà giúp được không?","Mua sắm"],["I'll think about it.","Để tôi suy nghĩ thêm.","Mua sắm"],["I'm so happy for you!","Tôi mừng cho bạn quá!","Cảm xúc"],["Don't worry about it.","Đừng lo về chuyện đó.","Cảm xúc"],["I'm a little nervous.","Tôi hơi hồi hộp.","Cảm xúc"],["That really surprised me.","Chuyện đó làm tôi bất ngờ thật.","Cảm xúc"],["What a relief!","Nhẹ cả người!","Cảm xúc"],["I didn't mean to upset you.","Tôi không cố ý làm bạn buồn.","Cảm xúc"],["Everything will be fine.","Mọi chuyện sẽ ổn thôi.","Cảm xúc"],["I'm proud of you.","Tôi tự hào về bạn.","Cảm xúc"],["It's not your fault.","Không phải lỗi của bạn.","Cảm xúc"],["I really needed that laugh.","Tôi thật sự cần một trận cười như vậy.","Cảm xúc"],["You look tired.","Trông bạn mệt đấy.","Sức khỏe"],["I didn't sleep well last night.","Tối qua tôi ngủ không ngon.","Sức khỏe"],["My throat hurts a little.","Tôi hơi đau họng.","Sức khỏe"],["Have you taken any medicine?","Bạn uống thuốc chưa?","Sức khỏe"],["You should see a doctor.","Bạn nên đi khám bác sĩ.","Sức khỏe"],["I'm allergic to seafood.","Tôi bị dị ứng hải sản.","Sức khỏe"],["Get some rest this weekend.","Cuối tuần này nghỉ ngơi đi nhé.","Sức khỏe"],["I feel much better now.","Giờ tôi thấy khỏe hơn nhiều.","Sức khỏe"],["I twisted my ankle yesterday.","Hôm qua tôi bị trật mắt cá chân.","Sức khỏe"],["Get well soon!","Mau khỏe nhé!","Sức khỏe"],["Can you hear me clearly?","Bạn nghe tôi rõ không?","Điện thoại"],["You're breaking up.","Tiếng bạn bị ngắt quãng.","Điện thoại"],["Let me call you back.","Để tôi gọi lại cho bạn.","Điện thoại"],["My phone is about to die.","Điện thoại tôi sắp hết pin.","Điện thoại"],["Did you get my message?","Bạn nhận được tin nhắn của tôi chưa?","Điện thoại"],["Sorry, I missed your call.","Xin lỗi, tôi lỡ cuộc gọi của bạn.","Điện thoại"],["Send me the address, please.","Gửi tôi địa chỉ nhé.","Điện thoại"],["I'll text you when I arrive.","Tôi sẽ nhắn khi tới nơi.","Điện thoại"],["You have the wrong number.","Bạn gọi nhầm số rồi.","Điện thoại"],["Hold on a second.","Chờ máy một chút.","Điện thoại"],["Are you free this evening?","Tối nay bạn rảnh không?","Kế hoạch"],["What time works for you?","Mấy giờ thì tiện cho bạn?","Kế hoạch"],["Let's meet in front of the station.","Gặp nhau trước nhà ga nhé.","Kế hoạch"],["I already have other plans.","Tôi có kế hoạch khác rồi.","Kế hoạch"],["Maybe some other time.","Để lần khác nhé.","Kế hoạch"],["Can I bring a friend?","Tôi dẫn theo một người bạn được không?","Kế hoạch"],["I'm looking forward to it.","Tôi rất mong đến lúc đó.","Kế hoạch"],["Something came up at work.","Có việc đột xuất ở công ty.","Kế hoạch"],["Let's play it by ear.","Cứ tùy tình hình mà tính.","Kế hoạch"],["Don't be late!","Đừng đến trễ nhé!","Kế hoạch"],["It's freezing this morning.","Sáng nay lạnh cóng.","Thời tiết"],["It looks like rain.","Trông như sắp mưa.","Thời tiết"],["Did you bring a raincoat?","Bạn có mang áo mưa không?","Thời tiết"],["The sun is finally out.","Cuối cùng cũng có nắng.","Thời tiết"],["It's too hot to go outside.","Nóng quá không ra ngoài nổi.","Thời tiết"],["There's a storm coming tonight.","Tối nay có bão.","Thời tiết"],["I love the smell of rain.","Tôi thích mùi của mưa.","Thời tiết"],["The streets are flooded again.","Đường lại ngập nữa rồi.","Thời tiết"],["What a beautiful sunset!","Hoàng hôn đẹp quá!","Thời tiết"],["It cools down at night.","Ban đêm trời mát hơn.","Thời tiết"],["Could you do me a favor?","Bạn giúp tôi một việc được không?","Nhờ giúp đỡ"],["Can you give me a hand?","Bạn phụ tôi một tay được không?","Nhờ giúp đỡ"],["How does this thing work?","Cái này dùng thế nào?","Nhờ giúp đỡ"],["Let me show you.","Để tôi chỉ cho bạn.","Nhờ giúp đỡ"],["Could you say that again?","Bạn nói lại được không?","Nhờ giúp đỡ"],["What does this word mean?","Từ này nghĩa là gì?","Nhờ giúp đỡ"],["I don't quite understand.","Tôi chưa hiểu lắm.","Nhờ giúp đỡ"],["That makes sense now.","Giờ thì hiểu rồi.","Nhờ giúp đỡ"],["I owe you one.","Tôi nợ bạn lần này nhé.","Nhờ giúp đỡ"],["You're a lifesaver!","Bạn cứu tôi rồi!","Nhờ giúp đỡ"],["What do you think?","Bạn nghĩ sao?","Ý kiến"],["I totally agree with you.","Tôi hoàn toàn đồng ý với bạn.","Ý kiến"],["I'm not so sure about that.","Tôi không chắc về chuyện đó lắm.","Ý kiến"],["It depends on the price.","Còn tùy vào giá.","Ý kiến"],["That's a good point.","Ý đó hay đấy.","Ý kiến"],["Let me put it another way.","Để tôi nói cách khác.","Ý kiến"],["It's worth a try.","Đáng để thử đấy.","Ý kiến"],["Either one is fine with me.","Cái nào tôi cũng được.","Ý kiến"],["I changed my mind.","Tôi đổi ý rồi.","Ý kiến"],["You can't be serious!","Bạn không đùa đấy chứ!","Ý kiến"],["I had a long day.","Hôm nay là một ngày dài.","Cuối ngày"],["Let's watch something funny.","Xem gì đó hài hài đi.","Cuối ngày"],["Did you lock the door?","Bạn khóa cửa chưa?","Cuối ngày"],["Turn the volume down a little.","Vặn nhỏ tiếng xuống chút.","Cuối ngày"],["I'm getting sleepy.","Tôi buồn ngủ rồi.","Cuối ngày"],["Set an alarm for six thirty.","Đặt báo thức sáu rưỡi nhé.","Cuối ngày"],["Don't stay up too late.","Đừng thức khuya quá.","Cuối ngày"],["Tomorrow is another day.","Ngày mai lại là một ngày mới.","Cuối ngày"],["Sweet dreams.","Mơ đẹp nhé.","Cuối ngày"],["See you in the morning.","Sáng mai gặp lại.","Cuối ngày"]];
 const SPEEDS=[0.75,0.6];
 const LEVEL_NAME={A2:"Cơ bản",B1:"Trung cấp",B2:"Nâng cao"};
 const FALLBACK_BANK={
@@ -463,7 +517,7 @@ function splitSentences(text){
 /* ================= State & storage ================= */
 const LS="shadowing-v2";
 const IS_IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-const DEFAULT_SET={engine:"tiny",nr:true,endSil:1200,sens:3.5,showText:"always",vi:false,sayScore:true,mic:"",scoreWhen:IS_IOS?"end":"live"};
+const DEFAULT_SET={engine:"tiny",nr:true,endSil:1200,sens:3.5,showText:"always",vi:false,sayScore:true,mic:"",scoreWhen:IS_IOS?"end":"live",listenN:20};
 let state={v:3,level:"B1",sessions:[],missed:{},att:{},days:{},set:{...DEFAULT_SET}};
 function load(){try{const v=JSON.parse(localStorage.getItem(LS)||"null");if(v){state={...state,...v,v:3,att:v.att||{},days:v.days||{},set:{...DEFAULT_SET,...(v.set||{})}}}}catch(e){}}
 function save(){try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){logEv("lưu","lỗi: "+e)}}
@@ -521,6 +575,24 @@ function newRound(level){
   state.days[level]={date:d.date,round:(d.round||1)+1,i:0,done:false,items:buildSet(level),res:[]};
   save();return state.days[level];
 }
+/* Listening mode: short everyday sentences, played in a loop with one spoken turn each */
+function listenSet(fresh){
+  const today=dayKey(),n=+state.set.listenN||20;let d=state.listen;
+  const old=d&&d.date===today?d:null;
+  if(!old||fresh||(!old.i&&!old.res.some(Boolean)&&old.items.length!==n)){
+    const untouched=old&&!old.i&&!old.res.some(Boolean),pos=untouched?old.pos:(state.listenPos||0);
+    const items=Array.from({length:n},(_,k)=>{const b=LISTEN_BANK[(pos+k)%LISTEN_BANK.length];return {en:b[0],vi:b[1],topic:b[2]}});
+    state.listenPos=(pos+n)%LISTEN_BANK.length;
+    d=state.listen={date:today,round:old?(untouched?old.round:old.round+1):1,pos,i:0,done:false,items,res:[]};save();
+  }
+  return d;
+}
+function listenLesson(){
+  const d=listenSet();
+  return {kind:"listen",level:"Nghe",set:d,items:d.items,label:"Nghe hằng ngày"+(d.round>1?" · lượt "+d.round:""),startAt:d.done?0:Math.min(d.i,d.items.length-1)};
+}
+function getLesson(kind,level){return kind==="listen"?listenLesson():dailyLesson(level)}
+function freshLesson(kind,level){if(kind==="listen")listenSet(true);else newRound(level);return getLesson(kind,level)}
 function dailyLesson(level){
   const d=daySet(level);
   return {kind:"daily",level,set:d,items:d.items,label:`${level} · ${d.round>1?"bộ thêm "+d.round:"bộ hôm nay"}`,startAt:d.done?0:Math.min(d.i,d.items.length-1)};
@@ -756,7 +828,7 @@ function idbOpen(){if(IDB.db)return Promise.resolve(IDB.db);return new Promise((
 async function clipPut(key,val){try{const db=await idbOpen();await new Promise((res,rej)=>{const tx=db.transaction("clips","readwrite");tx.objectStore("clips").put(val,key);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)})}catch(e){logEv("lưu âm","lỗi "+e)}}
 async function clipGet(key){try{const db=await idbOpen();return await new Promise((res,rej)=>{const tx=db.transaction("clips","readonly");const q=tx.objectStore("clips").get(key);q.onsuccess=()=>res(q.result||null);q.onerror=()=>rej(q.error)})}catch(e){return null}}
 async function clipPrune(){try{const db=await idbOpen(),today=dayKey(),tx=db.transaction("clips","readwrite"),q=tx.objectStore("clips").openCursor();q.onsuccess=()=>{const c=q.result;if(!c)return;if(!String(c.key).includes("|"+today+"|"))c.delete();c.continue()}}catch(e){}}
-function clipKey(L,k){return L.kind==="daily"?`${L.level}|${L.set.date}|${L.set.round||1}|${k}`:null}
+function clipKey(L,k){return L.set?`${L.level}|${L.set.date}|${L.set.round||1}|${k}`:null}
 /* Crash detection: a marker written while a session runs; a normal close clears or flags it */
 const RUNK="shadowing-run";let CRASH=null;
 function markRun(o){try{localStorage.setItem(RUNK,JSON.stringify({...o,t:Date.now(),v:APP_VERSION}))}catch(e){}}
@@ -772,7 +844,7 @@ function checkCrash(){
   let msg=`Lần trước trang bị tải lại giữa chừng (câu ${(m.idx||0)+1}, bước: ${m.phase}). Câu đã luyện vẫn được giữ.`;
   if(scoring&&!endScoring&&state.set.scoreWhen==="live"){state.set.scoreWhen="end";msg+=" Máy thiếu bộ nhớ khi vừa luyện vừa chấm, nên app đã chuyển sang chấm sau khi xong 10 câu."}
   else if(endScoring){const n=state.crashes.filter(c=>/^Chấm câu/.test(c.phase||"")&&Date.now()-c.t<3*86400000).length;
-    msg+=n>=2?" Máy vẫn văng khi chấm điểm. Hãy vào Cài đặt, chọn bộ nhận giọng \"Trên máy · nhanh\" hoặc \"Trình duyệt\".":" Bấm \"Chấm các câu còn lại\" để chấm tiếp, câu nói của bạn đã được lưu."}
+    msg+=n>=2?" Máy vẫn văng khi chấm điểm. Hãy vào Cài đặt, chọn bộ nhận giọng \"Trên máy · nhanh\" hoặc \"Trình duyệt\".":" Bấm nút \"Chấm câu chưa chấm\" để chấm tiếp, câu nói của bạn đã được lưu."}
   save();CRASH=msg;
 }
 
@@ -792,6 +864,7 @@ function setPhase(t){
 function showMeter(on){$("#meterBox").hidden=!on;if(!on)setMeter(0)}
 function setMeter(v){$("#meter").style.width=Math.round(v*100)+"%"}
 function setPS(s){try{navigator.mediaSession.playbackState=s}catch(e){}}
+const STEP_LABELS={listen:["Nghe 1×","0.75×","Nghĩa","Nghe 1×","Bạn nói"],full:["Nghe 1×","Đọc 1","0.75×","0.6×","Nghe 1×","Đọc cuối"]};
 function setStep(k){P.step=k;[...$("#steps").children].forEach((el,i)=>{el.className=i===k?"on":i<k?"ok":""})}
 function showSentence(it,phaseAfterFirst){
   const mode=state.set.showText;
@@ -840,12 +913,13 @@ async function startLesson(lesson,pocket){
   try{speechSynthesis.speak(new SpeechSynthesisUtterance(""))}catch(e){}
   if(pocket)pkOn();
   P.lesson=lesson;P.i=lesson.startAt||0;P.atEnd=false;P.active=true;
-  P.res=lesson.items.map(()=>({}));
-  if(lesson.kind==="daily"){
+  P.res=lesson.items.map(()=>({}));lesson.gain=null;if(!lesson.set)lesson.paid={};
+  if(lesson.set){
     lesson.items.forEach((it,k)=>{const r=lesson.set.res[k];if(r&&r.pending)P.res[k]={deferred:true,clips:null};else if(r){P.res[k]={first:rehydrate(it,r.f,r.hf),last:rehydrate(it,r.l,r.hl),wpm:r.w||0,pair:Promise.resolve()}}});
   }
   logEv("bắt đầu",lesson.label+" từ câu "+(P.i+1)+(pocket?" · bỏ túi":"")+" · "+state.set.engine+"/"+state.set.scoreWhen+" · "+(IS_IOS?"iOS":"khác")+" · RAM "+(navigator.deviceMemory||"?")+"GB");
   $("#startView").hidden=true;$("#summary").hidden=true;$("#player").hidden=false;
+  $("#steps").innerHTML=STEP_LABELS[lesson.kind==="listen"?"listen":"full"].map(x=>`<span>${x}</span>`).join("");
   renderPlayer();setStep(0);setPhase("Đang chuẩn bị micro…");$("#heard").textContent="";$("#sentResult").innerHTML="";
   try{if(!wake&&navigator.wakeLock){wake=await navigator.wakeLock.request("screen");wake.addEventListener&&wake.addEventListener("release",()=>{wake=null})}}catch(e){}
   if(state.set.engine!=="browser"){
@@ -864,10 +938,10 @@ async function startLesson(lesson,pocket){
 async function run(){
   const tok=++P.token;P.paused=false;P.atEnd=false;renderPlayer();setPS("playing");
   while(P.i<P.lesson.items.length){
-    const ok=await doSentence(P.lesson.items[P.i],P.i,tok);
+    const ok=await (P.lesson.kind==="listen"?doListen:doSentence)(P.lesson.items[P.i],P.i,tok);
     if(!ok||tok!==P.token)return;
     P.i++;
-    if(P.lesson.kind==="daily"){P.lesson.set.i=P.i;save()}
+    if(P.lesson.set){P.lesson.set.i=P.i;save()}
     if(P.i<P.lesson.items.length)renderPlayer();
   }
   finishLesson(tok);
@@ -955,12 +1029,39 @@ async function doSentence(it,idx,tok){
   await sleep(500);
   return alive();
 }
+async function doListen(it,idx,tok){
+  const alive=()=>tok===P.token,R=P.res[idx]={},Lsn=P.lesson;
+  $("#sentResult").innerHTML="";$("#heard").textContent="";
+  logEv("nghe",(idx+1)+": "+it.en.slice(0,48));
+  const plan=[["Nghe câu",it.en,1,"en-US"],["Nghe chậm",it.en,0.75,"en-US"],["Nghĩa tiếng Việt",it.vi,1.05,"vi-VN"],["Nghe lại",it.en,1,"en-US"]];
+  for(let k=0;k<plan.length;k++){
+    const [lab,txt,rate,lang]=plan[k];
+    setStep(k);showSentence(it,k>0);setPhase(lab);
+    await speak(txt,rate,lang);if(!alive())return false;
+    await sleep(450);if(!alive())return false;
+  }
+  setStep(4);const b=await turn(it,"Đến lượt bạn: nói lại câu",true,tok);if(!b)return false;
+  if(b.clip){
+    R.deferred=true;R.clips={l:b.clip};
+    const key=clipKey(Lsn,idx);Lsn.set.res[idx]={pending:1};save();clipPut(key+"|l",b.clip);
+    if(idx<Lsn.items.length-1)setPhase("Đã ghi âm, sang câu tiếp");
+    await sleep(400);return alive();
+  }
+  R.pair=(b.pending||Promise.resolve(noneRes(it))).then(l=>{R.last=l;R.wpm=l.wpm||0;logEv("chấm",`câu ${idx+1}: ${l.score}`);onScored(Lsn,idx,it,null,l);return [null,l]});
+  const quick=await Promise.race([R.pair,sleep(1500).then(()=>null)]);if(!alive())return false;
+  if(quick&&quick[1].score!=null){
+    setPhase(quick[1].score+"%");
+    if(state.set.sayScore){await speak(quick[1].score+".",1);if(!alive())return false}
+  }
+  await sleep(400);return alive();
+}
 function onScored(L,idx,it,f,l){
   const live=P.lesson===L;
-  if(live&&P.i===idx&&!P.atEnd)showSentenceResult(it,f,l);
+  if(live&&P.i===idx&&!P.atEnd)showSentenceResult(it,f,l,L.kind==="listen");
   if(l&&l.flags&&!l.none)missedWords(it.en,l.flags).forEach(w=>state.missed[w]=(state.missed[w]||0)+1);
+  gameScored(L,idx,f,l);
+  if(L.set)L.set.res[idx]={f:f?f.score:null,l:l.score,hf:f&&f.heard||"",hl:l.heard||"",w:l.wpm||0};
   if(L.kind==="daily"&&it.id){
-    L.set.res[idx]={f:f.score,l:l.score,hf:f.heard||"",hl:l.heard||"",w:l.wpm||0};
     const a=state.att[it.id]||{level:L.level,en:it.en,vi:it.vi,topic:it.topic,n:0,hist:[]};
     a.n=(a.n||0)+1;a.first=f.score;a.final=l.score;a.lastDate=dayKey();
     a.hist=(a.hist||[]).concat([[dayKey(),f.score,l.score]]).slice(-8);
@@ -969,19 +1070,19 @@ function onScored(L,idx,it,f,l){
   save();
   if(live&&P.atEnd&&!$("#summary").hidden)renderBoard();
 }
-function showSentenceResult(it,f,l){
+function showSentenceResult(it,f,l,single){
   const row=(r,cls,lab)=>r&&r.score!=null&&r.flags&&!r.none?`<p style="margin:6px 0 2px"><span class="pill ${cls}">${lab} ${r.score}%</span>${r.wpm?`<span class="small muted">${r.wpm} từ/phút</span>`:""}</p><div class="sentence" style="font-size:1.15rem">${renderMarked(it.en,r.flags)}</div>${r.heard?`<div class="small muted">Máy nghe: ${esc(r.heard)}</div>`:""}`:`<p class="small muted"><span class="pill ${cls}">${lab}</span>không nghe thấy</p>`;
-  $("#sentResult").innerHTML=row(f,"a","Lần đầu")+row(l,"b","Lần cuối");
+  $("#sentResult").innerHTML=single?row(l,"b","Bạn nói"):row(f,"a","Lần đầu")+row(l,"b","Lần cuối");
   $("#heard").textContent="";
 }
 function pause(){stopAll();P.paused=true;setPS("paused");setPhase("Đã tạm dừng");clearRun();renderPlayer();logEv("dừng","câu "+(P.i+1));try{keepAlive&&keepAlive.pause()}catch(e){}}
 function resume(){try{keepAlive&&keepAlive.play().catch(()=>{})}catch(e){}ctxOn();logEv("tiếp","câu "+(P.i+1));run()}
-function nextSentence(){stopAll();if(P.i<P.lesson.items.length-1){P.i++;if(P.lesson.kind==="daily"){P.lesson.set.i=P.i;save()}resume()}else{P.i=P.lesson.items.length;finishLesson(P.token)}}
+function nextSentence(){stopAll();if(P.i<P.lesson.items.length-1){P.i++;if(P.lesson.set){P.lesson.set.i=P.i;save()}resume()}else{P.i=P.lesson.items.length;finishLesson(P.token)}}
 function redoSentence(){stopAll();resume()}
 function moreSet(){
   if(!P.lesson)return;
   const pocket=!$("#pocket").hidden;
-  if(P.lesson.kind==="daily"){newRound(P.lesson.level);startLesson(dailyLesson(P.lesson.level),pocket)}
+  if(P.lesson.set)startLesson(freshLesson(P.lesson.kind,P.lesson.level),pocket);
   else startLesson({...P.lesson,startAt:0},pocket);
 }
 function exitPlayer(){
@@ -1000,35 +1101,37 @@ function boardStats(L=P.lesson,res=P.res){
   return {F:avg(firsts),La:avg(lasts),wpm:avg(wp),missed:[...new Set(missed)],pending,scored:lasts.length};
 }
 function renderBoard(){
-  const L=P.lesson,S=$("#summary"),st=boardStats(),d=(st.F!=null&&st.La!=null)?st.La-st.F:null;
+  const L=P.lesson,one=L.kind==="listen",S=$("#summary"),st=boardStats(),d=(st.F!=null&&st.La!=null)?st.La-st.F:null;
   const cell=(r,prev)=>{if(!r)return `<td class="muted">–</td>`;if(r.score==null)return `<td class="muted">?</td>`;
     const dd=prev!=null?r.score-prev:null;return `<td><b>${r.score}</b>${dd!=null&&dd!==0?`<small class="${dd>0?"up":"down"}"> ${dd>0?"+":""}${dd}</small>`:""}</td>`};
   const rows=L.items.map((it,k)=>{const r=P.res[k]||{};const f=r.first,l=r.last;
-    const status=r.deferred&&!l?`<td class="muted" colspan="2">chờ chấm</td>`:!r.pair?`<td class="muted" colspan="2">bỏ qua</td>`:!l?`<td class="muted" colspan="2">đang chấm…</td>`:cell(f)+cell(l,f&&f.score);
+    const status=r.deferred&&!l?`<td class="muted" colspan="${one?1:2}">chờ chấm</td>`:!r.pair?`<td class="muted" colspan="${one?1:2}">bỏ qua</td>`:!l?`<td class="muted" colspan="${one?1:2}">đang chấm…</td>`:(one?"":cell(f))+cell(l,f&&f.score);
     return `<tr><td class="muted">${k+1}</td><td><div class="bsent">${l&&l.flags&&!l.none?renderMarked(it.en,l.flags):esc(it.en)}</div>${it.review?`<span class="tag">ôn</span>`:""}</td>${status}</tr>`}).join("");
   S.innerHTML=`<div class="panel"><h2>Bảng điểm · ${esc(L.label)}</h2>
    <p class="muted small">${L.items.length} câu${L.kind==="daily"?` · ${L.items.filter(x=>x.review).length} câu ôn`:""}${st.pending?` · còn ${st.pending} câu chưa chấm`:""}</p>
    ${P.boardStatus?`<p class="small" style="color:var(--you);font-weight:600">${esc(P.boardStatus)}</p>`:""}
+   ${gainLine(L)}
    <div class="compare">
-    <div class="metric"><div class="v" style="color:var(--model)">${st.F!=null?st.F+"%":"–"}</div><div class="l">Lần đầu · trung bình</div></div>
-    <div class="metric"><div class="v" style="color:var(--you)">${st.La!=null?st.La+"%":"–"}</div><div class="l">Lần cuối · trung bình</div>${d!=null?`<span class="d ${d>=0?"up":"down"}">${d>=0?"+":""}${d} điểm sau luyện chậm</span>`:""}</div>
+    ${one?"":`<div class="metric"><div class="v" style="color:var(--model)">${st.F!=null?st.F+"%":"–"}</div><div class="l">Lần đầu · trung bình</div></div>`}
+    <div class="metric"><div class="v" style="color:var(--you)">${st.La!=null?st.La+"%":"–"}</div><div class="l">${one?"Nói lại đúng · trung bình":"Lần cuối · trung bình"}</div>${d!=null?`<span class="d ${d>=0?"up":"down"}">${d>=0?"+":""}${d} điểm sau luyện chậm</span>`:""}</div>
    </div>
-   ${st.wpm?`<p class="small">Tốc độ nói lần cuối: <b>${st.wpm} từ/phút</b> ${st.wpm<100?"— còn chậm, cố bám nhịp giọng mẫu.":st.wpm>175?"— hơi nhanh, chú ý rõ âm cuối.":"— tốc độ tự nhiên."}</p>`:""}
-   <div class="tablebox"><table class="board"><thead><tr><th>#</th><th>Câu</th><th>Đầu</th><th>Cuối</th></tr></thead><tbody>${rows}</tbody></table></div>
+   ${st.wpm?`<p class="small">Tốc độ nói: <b>${st.wpm} từ/phút</b> ${st.wpm<100?"— còn chậm, cố bám nhịp giọng mẫu.":st.wpm>175?"— hơi nhanh, chú ý rõ âm cuối.":"— tốc độ tự nhiên."}</p>`:""}
+   <div class="tablebox"><table class="board"><thead><tr><th>#</th><th>Câu</th>${one?"<th>Điểm</th>":"<th>Đầu</th><th>Cuối</th>"}</tr></thead><tbody>${rows}</tbody></table></div>
    ${st.missed.length?`<p class="small" style="margin-top:12px"><b>Từ cần luyện lại:</b></p><div class="words">${st.missed.slice(0,14).map(w=>`<span>${esc(w)}</span>`).join("")}</div>`:""}
-   <p class="small muted" style="margin-top:12px">Bấm 2 lần nút tai nghe để luyện thêm 10 câu.</p>
-   <div class="row" style="margin-top:8px"><button class="btn model" id="sMore">${L.kind==="daily"?"Luyện thêm 10 câu":"Luyện lại đoạn này"}</button><button class="btn ghost" id="sDone">Kết thúc</button></div></div>`;
+   <p class="small muted" style="margin-top:12px">${L.set?`Bấm 2 lần nút tai nghe để luyện thêm ${one?+state.set.listenN||20:10} câu.`:"Bấm 2 lần nút tai nghe để luyện lại."}</p>
+   <div class="row" style="margin-top:8px"><button class="btn model" id="sMore">${one?`Nghe thêm ${+state.set.listenN||20} câu`:L.kind==="daily"?"Luyện thêm 10 câu":"Luyện lại đoạn này"}</button><button class="btn ghost" id="sDone">Kết thúc</button></div></div>`;
   $("#sMore").onclick=moreSet;$("#sDone").onclick=exitPlayer;
 }
 function recordSession(L,res){
   if(!L||L.recorded||(L.set&&L.set.rec))return;
   if(boardStats(L,res).pending)return;
-  if(L.kind==="daily"&&!L.set.done)return;
+  if(L.set&&!L.set.done)return;
   const st=boardStats(L,res);
-  if(L.kind==="daily"){L.set.done=true;L.set.i=L.items.length}
+  if(L.set){L.set.done=true;L.set.i=L.items.length}
   if(st.F!=null||st.La!=null){
     L.recorded=true;if(L.set)L.set.rec=1;
     state.sessions.push({date:dayKey(),t:Date.now(),level:L.level||state.level,topic:L.label,first:st.F,last:st.La,wpm:st.wpm||0,n:st.scored,kind:L.kind,engine:state.set.engine});
+    gameSetDone(L);
     if(state.sessions.length>500)state.sessions=state.sessions.slice(-500);
   }
   save();
@@ -1054,9 +1157,9 @@ async function scoreDeferred(L,res){
       catch(e){logEv("chấm","lỗi: "+e);return {score:null,heard:"",err:String(e)}}
     };
     const t0=performance.now();
-    const f=await one(R.clips&&R.clips.f),l=await one(R.clips&&R.clips.l);
+    const f=L.kind==="listen"?null:await one(R.clips&&R.clips.f),l=await one(R.clips&&R.clips.l);
     R.first=f;R.last=l;R.wpm=l.wpm||0;R.pair=Promise.resolve([f,l]);
-    logEv("chấm",`câu ${k+1}: ${f.score}→${l.score} sau ${Math.round((performance.now()-t0)/1000)}s`);
+    logEv("chấm",`câu ${k+1}: ${f?f.score+"→":""}${l.score} sau ${Math.round((performance.now()-t0)/1000)}s`);
     onScored(L,k,it,f,l);n++;
   }
   clearRun();say("");return true;
@@ -1064,11 +1167,11 @@ async function scoreDeferred(L,res){
 async function finishLesson(tok){
   stopAll();const myTok=P.token,L=P.lesson,res=P.res;P.atEnd=true;P.paused=true;
   logEv("xong",L.label);
-  if(L.kind==="daily"){L.set.done=true;L.set.i=L.items.length;save()}
+  if(L.set){L.set.done=true;L.set.i=L.items.length;save()}
   $("#player").hidden=true;$("#summary").hidden=false;
   renderBoard();setPS("paused");setPhase("Xong bộ câu");
   if(res.some(r=>r.deferred&&!r.last)){
-    if(P.token===myTok)await speak("Ten sentences done. Scoring now, please wait about a minute.",1);
+    if(P.token===myTok)await speak("All sentences done. Scoring now, please wait.",1);
     await scoreDeferred(L,res);
   }
   const all=Promise.all(res.map(r=>r.pair).filter(Boolean));
@@ -1077,26 +1180,27 @@ async function finishLesson(tok){
   clearRun();
   recordSession(L,res);if(P.lesson===L)renderBoard();$("#streakNum").textContent=streak();renderProgress();
   if(P.token!==myTok||!P.active||P.lesson!==L)return;
-  const st=boardStats(L,res);
-  await speak(st.F!=null&&st.La!=null?`Set complete. First try ${st.F} percent. Final try ${st.La} percent. Press the next button twice for ten more sentences.`:"Set complete.",1);
+  const st=boardStats(L,res),rw=L.gain?` You earned ${L.gain.xp} points.`+(readyCount()?" You have rewards to collect.":""):"";
+  if(L.gain)await chime();
+  await speak(L.kind==="listen"&&st.La!=null?`Set complete. Your score is ${st.La} percent.${rw} Press the next button twice for more.`:st.F!=null&&st.La!=null?`Set complete. First try ${st.F} percent. Final try ${st.La} percent.${rw} Press the next button twice for ten more sentences.`:"Set complete.",1);
   try{if(P.atEnd)keepAlive&&keepAlive.pause()}catch(e){}
 }
-function showSavedBoard(level){
-  const L=dailyLesson(level);
+function showSavedBoard(level,kind="daily"){
+  const L=getLesson(kind,level);
   P.lesson=L;P.atEnd=true;P.active=false;L.recorded=true;
   P.res=L.items.map((it,k)=>{const r=L.set.res[k];return r&&r.pending?{deferred:true,clips:null}:r?{first:rehydrate(it,r.f,r.hf),last:rehydrate(it,r.l,r.hl),wpm:r.w||0,pair:Promise.resolve()}:{}});
   P.boardStatus="";
   $("#startView").hidden=true;$("#player").hidden=true;$("#summary").hidden=false;
   renderBoard();
-  $("#sMore").onclick=()=>{newRound(level);startLesson(dailyLesson(level),false)};
+  $("#sMore").onclick=()=>startLesson(freshLesson(kind,level),false);
   $("#sDone").onclick=()=>{$("#summary").hidden=true;$("#startView").hidden=false;renderAll()};
 }
-async function resumeScoring(level){
-  showSavedBoard(level);
+async function resumeScoring(level,kind="daily"){
+  showSavedBoard(level,kind);
   const L=P.lesson,res=P.res;
   logEv("chấm tiếp",L.label);
   await scoreDeferred(L,res);
-  if(L.set&&L.set.done)recordSession(L,res);if(P.lesson===L){P.boardStatus="";renderBoard();$("#sDone").onclick=()=>{$("#summary").hidden=true;$("#startView").hidden=false;renderAll()};$("#sMore").onclick=()=>{newRound(level);startLesson(dailyLesson(level),false)}}
+  if(L.set&&L.set.done)recordSession(L,res);if(P.lesson===L){P.boardStatus="";renderBoard();$("#sDone").onclick=()=>{$("#summary").hidden=true;$("#startView").hidden=false;renderAll()};$("#sMore").onclick=()=>startLesson(freshLesson(kind,level),false)}
   renderProgress();
 }
 // Safety net: if nothing has moved for a minute while running, restart the current sentence.
@@ -1123,7 +1227,7 @@ function pkTick(){if(!pkStart)return;const p=Math.min(1,(performance.now()-pkSta
 
 /* ================= Progress ================= */
 function streak(){
-  const days=new Set(state.sessions.map(s=>s.date));let n=0;const d=new Date();
+  const days=new Set(state.sessions.map(s=>s.date).concat(state.g&&state.g.frozen||[]));let n=0;const d=new Date();
   if(!days.has(dayKey(d)))d.setDate(d.getDate()-1);
   while(days.has(dayKey(d))){n++;d.setDate(d.getDate()-1)}
   return n;
@@ -1138,33 +1242,189 @@ function chart(points){
   return `<svg viewBox="0 0 ${W} ${H}" width="100%" style="min-width:320px" role="img" aria-label="Điểm lần đầu và lần cuối theo ngày">${grid}${labels}${line("first","var(--model)")}${line("last","var(--you)")}</svg>`;
 }
 function renderProgress(){
-  const P2=$("#progressPanel"),S=state.sessions;
-  if(!S.length){P2.innerHTML=`<h2>Chưa có dữ liệu</h2><p class="muted">Hoàn thành một bài ở tab Luyện — điểm lần đầu và lần cuối sẽ được lưu và vẽ thành biểu đồ ở đây.</p>`;return}
+  const P2=$("#progressPanel"),S=state.sessions.filter(s=>s.kind!=="listen"),LS7=state.sessions.filter(s=>s.kind==="listen");
+  if(!state.sessions.length){P2.innerHTML=`<h2>Chưa có dữ liệu</h2><p class="muted">Hoàn thành một bài ở tab Luyện — điểm lần đầu và lần cuối sẽ được lưu và vẽ thành biểu đồ ở đây.</p>`;return}
   const last7=S.slice(-7),prev7=S.slice(-14,-7);
   const F=avg(last7.map(s=>s.first)),L=avg(last7.map(s=>s.last)),pL=prev7.length?avg(prev7.map(s=>s.last)):null,pF=prev7.length?avg(prev7.map(s=>s.first)):null;
-  const days=new Set(S.map(s=>s.date)).size;
+  const days=new Set(state.sessions.map(s=>s.date)).size;
   const map=new Map();for(const s of S){const m=map.get(s.date)||{date:s.date,f:[],l:[]};m.f.push(s.first);m.l.push(s.last);map.set(s.date,m)}
   const agg=[...map.values()].map(m=>({date:m.date,first:avg(m.f),last:avg(m.l)})).slice(-30);
   const missed=Object.entries(state.missed).sort((a,b)=>b[1]-a[1]).slice(0,16);
   const dd=(v,p)=>v==null||p==null?`<span class="d muted">cần thêm buổi để so sánh</span>`:`<span class="d ${v>=p?"up":"down"}">${v>=p?"▲ +":"▼ "}${v-p} so với 7 buổi trước</span>`;
   P2.innerHTML=`<h2>Tiến bộ của bạn</h2>
-   <p class="muted small">${days} ngày luyện · ${S.length} bộ câu · đã học ${Object.keys(state.att).length} câu · chuỗi ${streak()} ngày</p>
+   <p class="muted small">${days} ngày luyện · ${state.sessions.length} bộ câu · đã học ${Object.keys(state.att).length} câu · chuỗi ${streak()} ngày</p>
    <div class="compare">
     <div class="metric"><div class="v" style="color:var(--model)">${F!=null?F+"%":"–"}</div><div class="l">Lần đầu · TB 7 bài gần nhất</div>${dd(F,pF)}</div>
     <div class="metric"><div class="v" style="color:var(--you)">${L!=null?L+"%":"–"}</div><div class="l">Lần cuối · TB 7 bài gần nhất</div>${dd(L,pL)}</div>
    </div>
+   ${LS7.length?`<p class="small"><b>Nghe hằng ngày:</b> ${LS7.length} lượt, nói lại đúng trung bình <b>${avg(LS7.slice(-7).map(s=>s.last))}%</b> ở 7 lượt gần nhất.</p>`:""}
    <p class="small">"Lần đầu" cho thấy khả năng nghe và nói ngay khi gặp câu mới — đây là con số nên tăng dần theo tuần. "Lần cuối" cho thấy hiệu quả của vòng luyện chậm.</p>
-   <div class="chartbox" style="margin-top:8px">${chart(agg)}</div>
+   <div class="chartbox" style="margin-top:8px">${agg.length?chart(agg):""}</div>
    <div class="legend"><span style="color:var(--model)">Lần đầu</span><span style="color:var(--you)">Lần cuối</span></div>
    ${missed.length?`<h3>Từ hay sai nhất</h3><div class="words">${missed.map(([w,c])=>`<span>${esc(w)}<small>×${c}</small></span>`).join("")}</div>`:""}
    <h3>Lịch sử gần đây</h3>
    <div class="tablebox"><table><thead><tr><th>Ngày</th><th>Bài</th><th>Đầu</th><th>Cuối</th><th>Từ/phút</th></tr></thead><tbody>
-   ${S.slice(-12).reverse().map(s=>`<tr><td>${s.date.slice(8)}/${s.date.slice(5,7)}</td><td>${s.level} · ${esc(s.topic)}</td><td>${s.first!=null?s.first+"%":"–"}</td><td>${s.last!=null?s.last+"%":"–"}</td><td>${s.wpm||"–"}</td></tr>`).join("")}
+   ${state.sessions.slice(-12).reverse().map(s=>`<tr><td>${s.date.slice(8)}/${s.date.slice(5,7)}</td><td>${s.level} · ${esc(s.topic)}</td><td>${s.first!=null?s.first+"%":"–"}</td><td>${s.last!=null?s.last+"%":"–"}</td><td>${s.wpm||"–"}</td></tr>`).join("")}
    </tbody></table></div>`;
 }
 
+/* ================= Game layer: missions, XP, coins, rewards ================= */
+const RANKS=[[0,"Tập sự"],[200,"Người bắt nhịp"],[600,"Tai thính"],[1300,"Nói trôi"],[2500,"Cái bóng"],[4500,"Bậc thầy nhại giọng"],[8000,"Huyền thoại"]];
+const MAIN_Q={id:"sent",k:"sent",n:10,t:"Nói 10 câu",go:"Luyện bộ nào cũng tính"};
+const POOL_Q=[
+  {id:"good",k:"good",n:6,t:"Đạt từ 80 điểm ở 6 câu",go:"Nói rõ âm cuối để máy nghe đúng"},
+  {id:"listen",k:"listen",n:10,t:"Nói lại 10 câu Nghe hằng ngày",go:"Mục Nghe hằng ngày"},
+  {id:"combo",k:"best",n:4,t:"Đúng liền 4 câu",go:"4 câu liên tiếp đều từ 80 điểm"},
+  {id:"set",k:"sets",n:1,t:"Hoàn thành trọn một bộ",go:"Không bỏ dở giữa chừng"},
+  {id:"up",k:"hold",n:5,t:"Lần cuối bằng hoặc hơn lần đầu ở 5 câu",go:"Trong bộ 10 câu"},
+  {id:"perfect",k:"perfect",n:3,t:"Đạt từ 95 điểm ở 3 câu",go:"Câu ngắn dễ đạt hơn"}];
+const WEEK_Q=[{id:"days",n:5,t:"Luyện 5 ngày trong tuần",xu:150},{id:"sent",n:100,t:"Nói 100 câu trong tuần",xu:200}];
+const BADGES=[
+  ["first","Bộ đầu tiên","Xong 1 bộ câu",g=>g.total.sets>=1],
+  ["s3","Ba ngày liền","Chuỗi 3 ngày",()=>streak()>=3],
+  ["s7","Trọn một tuần","Chuỗi 7 ngày",()=>streak()>=7],
+  ["s30","Trọn một tháng","Chuỗi 30 ngày",()=>streak()>=30],
+  ["n100","Trăm câu","Nói 100 câu",g=>g.total.sent>=100],
+  ["n500","Năm trăm câu","Nói 500 câu",g=>g.total.sent>=500],
+  ["c10","Không trượt","Đúng liền 10 câu",g=>g.total.best>=10],
+  ["p25","Chuẩn từng chữ","25 câu từ 95 điểm",g=>g.total.perfect>=25]];
+const THEMES=[["","Mặc định",0],["forest","Rừng",300],["sunset","Hoàng hôn",300]];
+const CARD_COST=150,CARD_MAX=2,Q_XU=30,Q_XP=20;
+function weekKey(){const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return dayKey(d)}
+function todayQuests(date){
+  const i=Math.floor(Date.parse(date+"T00:00:00Z")/86400000),n=POOL_Q.length;
+  return [MAIN_Q,POOL_Q[(i*2)%n],POOL_Q[(i*2+1)%n]];
+}
+function G(){
+  let g=state.g;
+  if(!g){ // first run: credit sentences practised before the game existed
+    const sent=Object.values(state.att).reduce((a,x)=>a+(x.n||0),0);
+    g=state.g={xp:sent*5,xu:0,total:{sent,sets:state.sessions.length,best:0,perfect:0},combo:0,badges:{},cards:0,frozen:[],gifts:[],theme:"",themes:[],hist:[]};
+  }
+  const today=dayKey(),wk=weekKey();
+  if(!g.day||g.day.date!==today){
+    if(g.day){ // rewards earned but not collected are never lost
+      const left=todayQuests(g.day.date).filter(q=>(g.day.c[q.k]||0)>=q.n&&!g.day.got[q.id]);
+      if(left.length){g.xu+=left.length*Q_XU;g.xp+=left.length*Q_XP;gHist(`Tự nhận ${left.length} nhiệm vụ hôm trước`,left.length*Q_XU)}
+    }
+    g.day={date:today,c:{},got:{},chest:0};g.combo=0;
+  }
+  if(!g.week||g.week.key!==wk){
+    if(g.week)WEEK_Q.forEach(q=>{if(weekVal(g,q)>=q.n&&!g.week.got[q.id]){g.xu+=q.xu;gHist("Tự nhận nhiệm vụ tuần trước",q.xu)}});
+    g.week={key:wk,sent:0,days:[],got:{}};
+  }
+  return g;
+}
+function weekVal(g,q){return q.id==="days"?g.week.days.length:g.week.sent}
+function gHist(t,xu){const g=state.g;g.hist=[[dayKey(),t,xu]].concat(g.hist||[]).slice(0,20)}
+function rankOf(xp){let i=0;while(i<RANKS.length-1&&xp>=RANKS[i+1][0])i++;return {i,name:RANKS[i][1],from:RANKS[i][0],to:RANKS[i+1]?RANKS[i+1][0]:null}}
+function readyCount(){const g=G();return todayQuests(g.day.date).filter(q=>(g.day.c[q.k]||0)>=q.n&&!g.day.got[q.id]).length+WEEK_Q.filter(q=>weekVal(g,q)>=q.n&&!g.week.got[q.id]).length+(chestReady(g)?1:0)}
+function chestReady(g){return !g.day.chest&&todayQuests(g.day.date).every(q=>g.day.got[q.id])}
+function useCards(){ // a streak card covers each missed day, only if there are enough for the whole gap
+  const g=G(),act=new Set(state.sessions.map(s=>s.date).concat(g.frozen)),miss=[],d=new Date();
+  if(!g.cards)return;
+  for(let k=0;k<=g.cards;k++){d.setDate(d.getDate()-1);const key=dayKey(d);
+    if(act.has(key)){if(miss.length){g.frozen=g.frozen.concat(miss).slice(-60);g.cards-=miss.length;gHist(`Dùng ${miss.length} thẻ giữ chuỗi`,0);save();toast(`Thẻ giữ chuỗi đã cứu chuỗi ${streak()} ngày của bạn`)}return}
+    miss.push(key)}
+}
+function checkBadges(){
+  const g=G();BADGES.forEach(([id,name,,f])=>{if(!g.badges[id]&&f(g)){g.badges[id]=dayKey();g.xu+=50;gHist("Huy hiệu "+name,50);toast(`Huy hiệu mới: ${name}. +50 xu`)}});
+}
+function gainXP(n,L){
+  const g=G(),a=rankOf(g.xp);g.xp+=n;const b=rankOf(g.xp);if(L){L.gain=L.gain||{xp:0,xu:0};L.gain.xp+=n}
+  if(b.i>a.i){g.xu+=100;gHist("Lên hạng "+b.name,100);if(L){L.gain.xu+=100;L.gain.rank=b.name}toast(`Lên hạng ${b.name}! +100 xu`)}
+}
+function gameScored(L,idx,f,l){
+  if(!l||l.none||l.score==null)return;
+  const box=L.set||L;box.paid=box.paid||{};if(box.paid[idx])return;box.paid[idx]=1;
+  const g=G(),c=g.day.c,inc=k=>{c[k]=(c[k]||0)+1},before=readyCount();
+  inc("sent");g.total.sent++;g.week.sent++;if(!g.week.days.includes(g.day.date))g.week.days.push(g.day.date);
+  if(L.kind==="listen")inc("listen");
+  let xp=5;
+  if(l.score>=80){inc("good");xp+=5;g.combo++;if(g.combo>=3)xp+=2}else g.combo=0;
+  if(l.score>=95){inc("perfect");g.total.perfect++;xp+=3}
+  if(f&&f.score!=null){if(l.score>=f.score)inc("hold");if(l.score-f.score>=10)xp+=5}
+  c.best=Math.max(c.best||0,g.combo);g.total.best=Math.max(g.total.best,g.combo);
+  gainXP(xp,L);
+  if(readyCount()>before)toast("Xong một nhiệm vụ, vào nhận thưởng");
+  checkBadges();gameBar();
+}
+function gameSetDone(L){
+  const g=G();g.day.c.sets=(g.day.c.sets||0)+1;g.total.sets++;g.xu+=20;
+  L.gain=L.gain||{xp:0,xu:0};L.gain.xu+=20;gHist("Xong bộ câu",20);checkBadges();gameBar();
+}
+function gainLine(L){
+  const w=L.gain;if(!w)return "";const n=readyCount();
+  return `<div class="gain"><b>+${w.xp} XP</b><b>+${w.xu} xu</b>${w.rank?`<span>Lên hạng ${esc(w.rank)}</span>`:""}${n?`<button class="btn model" id="gClaim">Nhận ${n} phần thưởng</button>`:""}</div>`;
+}
+let toastQ=[],toastOn=false;
+function toast(t){toastQ.push(t);if(!toastOn)nextToast()}
+function nextToast(){const t=toastQ.shift(),el=$("#toast");if(!t){toastOn=false;el.classList.remove("on");return}toastOn=true;el.textContent=t;el.classList.add("on");setTimeout(nextToast,toastQ.length?1500:2600)}
+async function chime(){if(P.active&&!P.atEnd)return;await beep(784,70);await beep(1175,150)}
+function qRow(q,val,got,xu,act,note){
+  const v=Math.min(val,q.n),ok=val>=q.n;
+  return `<div class="q ${got?"got":""}"><div class="qt"><b>${q.t}</b><small class="muted">${got?"Đã nhận thưởng":note}</small><div class="qb" role="progressbar" aria-valuemin="0" aria-valuemax="${q.n}" aria-valuenow="${v}"><i style="width:${100*v/q.n}%"></i></div></div><div class="qr">${got?`<span class="muted small">+${xu} xu</span>`:ok?`<button class="btn model" data-act="${act}">Nhận ${xu} xu</button>`:`<span class="small"><b>${v}/${q.n}</b></span><small class="muted">${xu} xu</small>`}</div></div>`;
+}
+function renderQuest(){
+  const g=G(),r=rankOf(g.xp),qs=todayQuests(g.day.date),done=qs.filter(q=>g.day.got[q.id]).length,cr=chestReady(g);
+  $("#questPanel").innerHTML=`<div class="panel">
+    <div class="rk"><div><span class="muted small">Hạng ${r.i+1}</span><h2 style="font-size:1.4rem">${r.name}</h2></div><div class="xu">${g.xu} xu</div></div>
+    <div class="qb" style="height:10px"><i style="width:${r.to?100*(g.xp-r.from)/(r.to-r.from):100}%"></i></div>
+    <p class="small muted" style="margin:6px 0 0">${g.xp} XP${r.to?` · còn ${r.to-g.xp} XP để lên hạng ${RANKS[r.i+1][1]}`:" · hạng cao nhất"}</p></div>
+   <div class="panel"><h2>Nhiệm vụ hôm nay</h2>
+    ${qs.map(q=>qRow(q,g.day.c[q.k]||0,g.day.got[q.id],Q_XU,"day:"+q.id,q.go)).join("")}
+    <div class="chest ${cr?"ready":""}"><svg viewBox="0 0 64 52" width="64" aria-hidden="true"><path class="lid" d="M6 22V16A12 12 0 0 1 18 4H46A12 12 0 0 1 58 16V22Z"/><rect class="box" x="6" y="24" width="52" height="24" rx="3"/><rect class="lock" x="27" y="19" width="10" height="13" rx="2"/></svg>
+     <div class="qt"><b>Rương hằng ngày</b><small class="muted">${g.day.chest?`Đã mở, được ${g.day.chest} xu. Mai có rương mới.`:cr?"Mở ra để nhận từ 40 đến 120 xu":`Nhận đủ 3 nhiệm vụ để mở (${done}/3)`}</small></div>
+     ${cr?`<button class="btn you" data-act="chest">Mở rương</button>`:""}</div></div>
+   <div class="panel"><h2>Nhiệm vụ tuần</h2><p class="muted small">Tính từ thứ hai đến chủ nhật.</p>${WEEK_Q.map(q=>qRow(q,weekVal(g,q),g.week.got[q.id],q.xu,"week:"+q.id,"")).join("")}</div>
+   <div class="panel"><h2>Đổi thưởng</h2>
+    <div class="q"><div class="qt"><b>Thẻ giữ chuỗi</b><small class="muted">Tự dùng khi bạn lỡ một ngày. Đang có ${g.cards}/${CARD_MAX}</small></div><button class="btn ghost" data-act="card" ${g.xu<CARD_COST||g.cards>=CARD_MAX?"disabled":""}>${g.cards>=CARD_MAX?"Đã đủ":CARD_COST+" xu"}</button></div>
+    ${THEMES.map(([id,n,c])=>{const own=!c||g.themes.includes(id);return `<div class="q"><div class="qt"><b><span class="sw" data-sw="${id}"></span>Màu ${n}</b></div><button class="btn ghost" data-act="theme:${id}" ${g.theme===id||(!own&&g.xu<c)?"disabled":""}>${g.theme===id?"Đang dùng":own?"Dùng":c+" xu"}</button></div>`}).join("")}
+    <h3>Phần thưởng của riêng bạn</h3><p class="small muted">Tự đặt món quà ngoài đời, ví dụ "Một ly trà sữa", rồi dùng xu để đổi.</p>
+    ${g.gifts.map((x,i)=>`<div class="q"><div class="qt"><b>${esc(x.t)}</b><small class="muted">${x.n?`Đã đổi ${x.n} lần · `:""}<button class="lnk" data-act="giftdel:${i}">Xóa</button></small></div><button class="btn ghost" data-act="gift:${i}" ${g.xu<x.c?"disabled":""}>${x.c} xu</button></div>`).join("")}
+    <div class="row" style="margin-top:10px"><input id="giftT" maxlength="40" placeholder="Tên phần thưởng" aria-label="Tên phần thưởng"><input id="giftC" type="number" inputmode="numeric" min="10" max="99999" value="300" aria-label="Giá xu"><button class="btn" data-act="giftadd">Thêm</button></div></div>
+   <div class="panel"><h2>Huy hiệu</h2><p class="small muted">Mỗi huy hiệu tặng 50 xu.</p><div class="bdg">${BADGES.map(([id,n,d])=>`<div class="${g.badges[id]?"on":""}"><b>${n}</b><small>${d}</small></div>`).join("")}</div>
+    ${(g.hist||[]).length?`<h3>Xu gần đây</h3>${g.hist.slice(0,8).map(h=>`<div class="hs small"><span>${esc(h[1])}</span><span>${h[2]>0?"+":""}${h[2]||""}</span></div>`).join("")}`:""}</div>`;
+}
+let armed=null;
+function questAct(b){
+  const [a,id]=b.dataset.act.split(":"),g=G(),spend=(c,t)=>{g.xu-=c;gHist(t,-c)};
+  // spending and deleting need a second tap
+  if(["card","gift","giftdel"].includes(a)||(a==="theme"&&id&&!g.themes.includes(id))){
+    if(armed!==b.dataset.act){armed=b.dataset.act;b.textContent=a==="giftdel"?"Bấm lại để xóa":"Bấm lại để đổi";setTimeout(()=>{if(armed===b.dataset.act){armed=null;if(b.isConnected)renderQuest()}},3000);return}
+    armed=null;
+  }
+  if(a==="day"){const q=todayQuests(g.day.date).find(x=>x.id===id);if(!q||g.day.got[id]||(g.day.c[q.k]||0)<q.n){renderQuest();return}g.day.got[id]=1;g.xu+=Q_XU;gHist(q.t,Q_XU);gainXP(Q_XP);toast(`+${Q_XU} xu, +${Q_XP} XP`);chime()}
+  else if(a==="week"){const q=WEEK_Q.find(x=>x.id===id);if(!q||g.week.got[id]||weekVal(g,q)<q.n){renderQuest();return}g.week.got[id]=1;g.xu+=q.xu;gHist(q.t,q.xu);toast(`+${q.xu} xu`);chime()}
+  else if(a==="chest"){if(!chestReady(g))return;const n=40+10*Math.floor(Math.random()*9);g.day.chest=n;g.xu+=n;gHist("Rương hằng ngày",n);toast(`Rương có ${n} xu!`);chime()}
+  else if(a==="card"){if(g.xu<CARD_COST||g.cards>=CARD_MAX)return;spend(CARD_COST,"Mua thẻ giữ chuỗi");g.cards++}
+  else if(a==="theme"){const t=THEMES.find(x=>x[0]===(id||""));if(t[2]&&!g.themes.includes(t[0])){if(g.xu<t[2])return;spend(t[2],"Mở màu "+t[1]);g.themes.push(t[0])}g.theme=t[0];applyTheme()}
+  else if(a==="gift"){const x=g.gifts[+id];if(!x||g.xu<x.c)return;spend(x.c,"Đổi: "+x.t);x.n=(x.n||0)+1;toast(`Tận hưởng nhé: ${x.t}`);chime()}
+  else if(a==="giftdel")g.gifts.splice(+id,1);
+  else if(a==="giftadd"){const t=$("#giftT").value.trim(),c=Math.round(+$("#giftC").value);if(!t){toast("Nhập tên phần thưởng trước");return}if(!(c>=10&&c<=99999)){toast("Giá từ 10 đến 99999 xu");return}g.gifts.push({t,c,n:0})}
+  save();renderQuest();gameBar();
+}
+function applyTheme(){document.documentElement.dataset.skin=G().theme||""}
+function gameBar(){
+  const g=G(),r=rankOf(g.xp),n=readyCount(),qs=todayQuests(g.day.date),ok=qs.filter(q=>(g.day.c[q.k]||0)>=q.n).length;
+  $("#gBar").innerHTML=`<span class="gt"><b>${r.name}</b><span>${g.xu} xu</span></span><span class="qb"><i style="width:${r.to?100*(g.xp-r.from)/(r.to-r.from):100}%"></i></span><span class="gt small"><span class="muted">Nhiệm vụ hôm nay ${ok}/3</span><span style="color:var(--you);font-weight:600">${n?`Có ${n} phần thưởng`:"Xem nhiệm vụ"}</span></span>`;
+  const t=document.querySelector('[data-tab="quest"]');t.textContent="Nhiệm vụ"+(n?` (${n})`:"");
+}
+$("#questPanel").addEventListener("click",e=>{const b=e.target.closest("[data-act]");if(b&&!b.disabled)questAct(b)});
+$("#gBar").onclick=()=>switchTab("quest");
+$("#summary").addEventListener("click",e=>{if(e.target.id==="gClaim"){if(P.active)exitPlayer();else{$("#summary").hidden=true;$("#startView").hidden=false}switchTab("quest")}});
+
 /* ================= Start view & settings ================= */
+function renderListen(){
+  const d=listenSet(),n=d.items.length,topics=[...new Set(d.items.map(x=>x.topic))].join(", "),pend=d.res.filter(r=>r&&r.pending).length;
+  $("#lsMeta").textContent=`${n} câu · ${topics} · khoảng ${Math.max(1,Math.round(n*0.4))} phút`+(d.done?" · đã xong":d.i?` · đã xong ${d.i}/${n}`:"");
+  $("#lsGo").textContent=d.done?`Nghe thêm ${+state.set.listenN||20} câu`:d.i?`Tiếp tục từ câu ${d.i+1}`:"Bắt đầu nghe";
+  $("#lsPocket").textContent=d.i&&!d.done?"Tiếp tục và bỏ túi":"Nghe và bỏ túi";
+  $("#lsBoard").hidden=!(d.done||d.res.some(Boolean));
+  $("#lsPending").hidden=!pend;$("#lsPending").textContent=`Chấm ${pend} câu chưa chấm`;
+}
 function renderStart(){
+  renderListen();
   document.querySelectorAll("[data-level]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.level===state.level));
   if(!LOADED){$("#lessonTitle").textContent="Đang tải bài…";$("#lessonMeta").textContent="";return}
   const d=daySet(state.level),n=d.items.length,rv=d.items.filter(x=>x.review).length;
@@ -1181,15 +1441,15 @@ function renderStart(){
   $("#scorePending").textContent=`Chấm ${pend} câu chưa chấm`;
   $("#crashBox").hidden=!CRASH;$("#crashMsg").textContent=CRASH||"";
 }
-function renderAll(){$("#streakNum").textContent=streak();renderStart();renderProgress()}
+function renderAll(){gameBar();applyTheme();$("#streakNum").textContent=streak();renderStart();renderProgress()}
 function bindSeg(){
   document.querySelectorAll(".seg[data-opt]").forEach(seg=>{
     const k=seg.dataset.opt;
     seg.querySelectorAll("button").forEach(b=>{
       const raw=b.dataset.v;
-      const val=(k==="nr"||k==="vi"||k==="sayScore")?raw==="1":(k==="endSil"||k==="sens")?+raw:raw;
+      const val=(k==="nr"||k==="vi"||k==="sayScore")?raw==="1":(k==="endSil"||k==="sens"||k==="listenN")?+raw:raw;
       b.setAttribute("aria-pressed",state.set[k]===val);
-      b.onclick=()=>{state.set[k]=val;save();bindSeg();
+      b.onclick=()=>{state.set[k]=val;save();bindSeg();if(k==="listenN")renderListen();
         if(k==="engine"){ASR.ready=ASR.model===MODELS[val]&&ASR.ready;asrStatus(val==="browser"?"Đang dùng nhận giọng của trình duyệt (micro bật/tắt theo từng lượt).":ASR.ready?"Bộ nhận giọng trên máy: sẵn sàng.":"Bộ nhận giọng sẽ tải khi bắt đầu bài.")}
         if(k==="nr"&&micAlive())micOpen(true).catch(()=>{});
       };
@@ -1235,6 +1495,11 @@ document.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>{state.level=
 function startDaily(pocket){if(!LOADED)return;const d=daySet(state.level);if(d.done)newRound(state.level);startLesson(dailyLesson(state.level),pocket)}
 $("#go").onclick=()=>startDaily(false);
 $("#goPocket").onclick=()=>startDaily(true);
+function startListen(pocket){startLesson(state.listen&&listenSet().done?freshLesson("listen"):listenLesson(),pocket)}
+$("#lsGo").onclick=()=>startListen(false);
+$("#lsPocket").onclick=()=>startListen(true);
+$("#lsBoard").onclick=()=>showSavedBoard("Nghe","listen");
+$("#lsPending").onclick=()=>{CRASH=null;resumeScoring("Nghe","listen")};
 $("#seeBoard").onclick=()=>showSavedBoard(state.level);
 $("#scorePending").onclick=()=>{CRASH=null;resumeScoring(state.level)};
 $("#crashHide").onclick=()=>{CRASH=null;renderStart()};
@@ -1273,15 +1538,16 @@ $("#cNext").onclick=nextSentence;
 $("#cRep").onclick=redoSentence;
 function switchTab(name){
   document.querySelectorAll("nav.tabs button").forEach(b=>b.setAttribute("aria-selected",b.dataset.tab===name));
-  ["practice","progress","settings"].forEach(t=>$("#tab-"+t).hidden=t!==name);
+  ["practice","quest","progress","settings"].forEach(t=>$("#tab-"+t).hidden=t!==name);
   if(name==="progress")renderProgress();
+  if(name==="quest")renderQuest();
   if(name==="settings"){listMics();renderData()}
 }
 document.querySelectorAll("nav.tabs button").forEach(b=>b.onclick=()=>switchTab(b.dataset.tab));
 document.addEventListener("visibilitychange",async()=>{logEv("màn hình",document.visibilityState);
   if(document.visibilityState==="hidden"){try{const m=JSON.parse(localStorage.getItem(RUNK)||"null");if(m){m.closed=1;localStorage.setItem(RUNK,JSON.stringify(m))}}catch(e){}}if(document.visibilityState==="visible"&&P.active){ctxOn();if(!wake&&navigator.wakeLock){try{wake=await navigator.wakeLock.request("screen")}catch(e){}}}});
 
-load();checkCrash();bindSeg();renderAll();loadLessons();clipPrune();
+load();checkCrash();G();bindSeg();useCards();checkBadges();save();renderAll();loadLessons();clipPrune();
 $("#verLine").textContent="Phiên bản "+APP_VERSION;
 asrStatus(state.set.engine==="browser"?"Đang dùng nhận giọng của trình duyệt.":"Lần đầu bắt đầu bài, app tải bộ nhận giọng trên máy (một lần, cần mạng).");
 if(!window.isSecureContext||!navigator.mediaDevices){const e=$("#startErr");e.hidden=false;e.textContent="Trang cần mở qua https để dùng micro."}
