@@ -64,10 +64,6 @@ p{margin:0 0 10px}
 .chip{border:1.5px solid var(--line);background:transparent;color:var(--ink);border-radius:11px;padding:10px 8px;font:600 .9rem var(--sans);cursor:pointer;text-align:center}
 .chip small{display:block;font-weight:400;color:var(--muted);font-size:.75rem}
 .chip[aria-pressed="true"]{border-color:var(--model);background:var(--model-soft)}
-.flow{list-style:none;padding:0;margin:12px 0 14px;display:grid;gap:6px;font-size:.9rem}
-.flow li{display:flex;gap:10px;align-items:baseline}
-.flow .n{flex:none;width:24px;height:24px;border-radius:50%;background:var(--model-soft);color:var(--model);display:grid;place-items:center;font-weight:700;font-size:.8rem}
-.flow .n.y{background:var(--you-soft);color:var(--you)}
 .preview{border-left:3px solid var(--line);padding:4px 0 4px 12px;margin:8px 0 14px;font-family:var(--serif);font-size:1.02rem;color:var(--muted)}
 textarea,select{width:100%;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:1rem var(--sans);padding:10px 12px}
 textarea{min-height:110px;font-family:var(--serif);font-size:1.05rem;resize:vertical}
@@ -85,10 +81,15 @@ textarea{min-height:110px;font-family:var(--serif);font-size:1.05rem;resize:vert
 .dots{display:flex;gap:5px;margin-bottom:6px}
 .dots i{flex:1;height:6px;border-radius:3px;background:var(--line)}
 .dots i.done{background:var(--model)} .dots i.cur{background:var(--you)}
-.steps{display:flex;gap:4px;font-size:.72rem;color:var(--muted);margin:8px 0 0}
-.steps span{flex:1;text-align:center;padding:4px 2px;border-radius:6px;background:var(--bg)}
-.steps span.on{background:var(--you-soft);color:var(--you);font-weight:700}
-.steps span.ok{color:var(--model)}
+.steps{display:flex;gap:4px;font-size:.72rem;line-height:1.25;color:var(--muted);margin:8px 0 0}
+.steps span{flex:1 1 0;min-width:0;text-align:center;padding:5px 2px 6px;border-radius:8px;background:var(--bg)}
+.steps b{display:block;font-size:.68rem;opacity:.75}
+.steps .sp{background:var(--you-soft);color:var(--you);font-weight:600}
+.steps .ok{opacity:.6}
+.steps .on{background:var(--model);color:var(--onm,#fff);font-weight:700}.steps .on.sp{background:var(--you);color:var(--ony,#fff)}
+.part{margin:14px 0 0}.part p{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0;flex-wrap:wrap}
+.key{display:flex;gap:8px;align-items:center;margin:10px 0 16px}.key i{flex:none;width:14px;height:14px;border-radius:4px;background:var(--you-soft);border:1.5px solid var(--you)}
+.pl-h{display:flex;flex-direction:column;min-width:0}.pl-top .row{flex-wrap:nowrap;flex:none}.dots .gap{margin-left:7px}
 .phase{font-size:1.75rem;font-weight:800;line-height:1.2;letter-spacing:-.01em;margin:18px 0 6px;min-height:2.4em}
 .sentence{font-family:var(--serif);font-size:1.45rem;line-height:1.38;margin:6px 0 6px}
 .sentence .w{border-radius:4px;padding:0 2px;margin:0 -2px}
@@ -105,7 +106,7 @@ textarea{min-height:110px;font-family:var(--serif);font-size:1.05rem;resize:vert
 .metric .d{font-size:.82rem;font-weight:600}
 .up{color:var(--ok)} .down{color:var(--miss)}
 .ctrls{display:grid;grid-template-columns:1fr 1.35fr 1fr;gap:10px;margin-top:18px}
-.ctrls .btn{min-height:96px;font-size:1.02rem;border-radius:20px}
+.ctrls .btn{padding:8px 6px;min-height:96px;font-size:1.02rem;border-radius:20px}
 .words{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .words span{background:var(--miss-soft);color:var(--miss);border-radius:8px;padding:3px 9px;font-family:var(--serif);font-size:1rem}
 .words span small{font-family:var(--sans);opacity:.7;margin-left:4px}
@@ -253,10 +254,7 @@ table.board td:nth-child(3),table.board td:nth-child(4),table.board th:nth-child
           <button class="chip" data-level="B2">Nâng cao<small>B2</small></button>
         </div>
         <div class="preview" id="preview"></div>
-        <ol class="flow">
-          <li><span class="n">1</span><span><b>Khởi động 5 câu ngắn:</b> nghe, nghe chậm, nghe nghĩa tiếng Việt, rồi nói lại 1 lần</span></li>
-          <li><span class="n y">2</span><span><b>Luyện kỹ 7 câu:</b> đọc lần đầu, đọc chậm 0.75× và 0.6×, rồi đọc lần cuối. Có xen câu ôn lại</span></li>
-        </ol>
+        <div id="route"></div>
         <div class="row">
           <button class="btn you" id="goPocket">Bắt đầu và bỏ túi</button>
           <button class="btn model" id="go">Bắt đầu</button>
@@ -277,7 +275,7 @@ table.board td:nth-child(3),table.board td:nth-child(4),table.board th:nth-child
     </div>
 
     <div id="player" class="panel" hidden>
-      <div class="pl-top"><span class="small muted"><span id="plTitle"></span> <span class="tag" id="plTag" hidden>ôn lại</span></span>
+      <div class="pl-top"><span class="pl-h"><b id="plPart"></b><span class="small muted"><span id="plTitle"></span> <span class="tag" id="plTag" hidden>ôn lại</span></span></span>
         <div class="row"><button class="btn you" id="plPocket" style="min-height:40px;padding:6px 14px">Bỏ túi</button><button class="btn ghost" id="plExit" style="min-height:40px;padding:6px 14px">Thoát</button></div></div>
       <div class="dots" id="dots"></div>
       <div class="steps" id="steps"><span>Nghe 1×</span><span>Đọc 1</span><span>0.75×</span><span>0.6×</span><span>Nghe 1×</span><span>Đọc cuối</span></div>
@@ -288,7 +286,7 @@ table.board td:nth-child(3),table.board td:nth-child(4),table.board th:nth-child
       <div class="heard" id="heard"></div>
       <div id="sentResult"></div>
       <div class="ctrls">
-        <button class="btn ghost" id="cRep">Làm lại câu</button>
+        <button class="btn ghost" id="cRep">Làm lại</button>
         <button class="btn model" id="cPlay">Tạm dừng</button>
         <button class="btn ghost" id="cNext">Câu sau</button>
       </div>
@@ -377,7 +375,7 @@ table.board td:nth-child(3),table.board td:nth-child(4),table.board th:nth-child
 </div>
 
 <script>
-const APP_VERSION="3.4";
+const APP_VERSION="3.5";
 const TF_URL="https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
 const MODELS={tiny:"Xenova/whisper-tiny.en",base:"Xenova/whisper-base.en"};
 const LISTEN_BANK=[["Hi, long time no see!","Chào, lâu rồi không gặp!","Chào hỏi"],["How was your day?","Ngày hôm nay của bạn thế nào?","Chào hỏi"],["I'm doing pretty well, thanks.","Tôi khá ổn, cảm ơn.","Chào hỏi"],["You look great today.","Hôm nay trông bạn tuyệt lắm.","Chào hỏi"],["What are you up to?","Bạn đang làm gì đấy?","Chào hỏi"],["Nothing much, just resting.","Không có gì, chỉ nghỉ ngơi thôi.","Chào hỏi"],["Say hi to your family for me.","Cho tôi gửi lời chào gia đình bạn nhé.","Chào hỏi"],["I have to go now.","Giờ tôi phải đi rồi.","Chào hỏi"],["Let's catch up again soon.","Sớm gặp lại nói chuyện nhé.","Chào hỏi"],["Take care of yourself.","Giữ gìn sức khỏe nhé.","Chào hỏi"],["Can you turn off the lights?","Bạn tắt đèn giúp được không?","Ở nhà"],["Someone is knocking on the door.","Có ai đó đang gõ cửa.","Ở nhà"],["I can't find my keys.","Tôi không tìm thấy chìa khóa.","Ở nhà"],["They're on the kitchen table.","Chúng ở trên bàn bếp.","Ở nhà"],["The washing machine is making a strange noise.","Máy giặt kêu lạ quá.","Ở nhà"],["Whose turn is it to wash the dishes?","Đến lượt ai rửa chén?","Ở nhà"],["I'll take out the trash.","Để tôi đi đổ rác.","Ở nhà"],["Please close the window, it's cold.","Đóng cửa sổ giúp, lạnh quá.","Ở nhà"],["We're out of milk again.","Lại hết sữa rồi.","Ở nhà"],["Let's order some food tonight.","Tối nay gọi đồ ăn đi.","Ở nhà"],["Are you hungry yet?","Bạn đói chưa?","Ăn uống"],["I'm starving.","Tôi đói lắm rồi.","Ăn uống"],["Could I see the menu, please?","Cho tôi xem thực đơn được không?","Ăn uống"],["I'll have the same as her.","Cho tôi món giống cô ấy.","Ăn uống"],["No ice for me, please.","Của tôi không đá nhé.","Ăn uống"],["It smells so good in here.","Ở đây thơm quá.","Ăn uống"],["Do you want to share a dessert?","Bạn muốn ăn chung món tráng miệng không?","Ăn uống"],["This is too salty for me.","Món này mặn quá với tôi.","Ăn uống"],["Could we have the bill, please?","Cho chúng tôi xin hóa đơn.","Ăn uống"],["Keep the change.","Không cần thối lại đâu.","Ăn uống"],["Where are you right now?","Bây giờ bạn đang ở đâu?","Đi lại"],["I'm stuck in traffic.","Tôi đang bị kẹt xe.","Đi lại"],["I'll be there in ten minutes.","Mười phút nữa tôi tới.","Đi lại"],["Should I take a taxi or a bus?","Tôi nên đi taxi hay xe buýt?","Đi lại"],["Please drop me off at the corner.","Cho tôi xuống ở góc đường nhé.","Đi lại"],["You just missed the last bus.","Bạn vừa lỡ chuyến xe buýt cuối.","Đi lại"],["Drive slowly, the road is wet.","Chạy chậm thôi, đường ướt đấy.","Đi lại"],["I need to fill up the tank.","Tôi cần đổ đầy xăng.","Đi lại"],["Is this seat taken?","Chỗ này có ai ngồi chưa?","Đi lại"],["We got a little lost.","Chúng tôi bị lạc một chút.","Đi lại"],["I'm running a bit late today.","Hôm nay tôi đến trễ một chút.","Công việc"],["Do you have a minute?","Bạn có rảnh một phút không?","Công việc"],["I'll get back to you soon.","Tôi sẽ trả lời bạn sớm.","Công việc"],["Who is in charge of this?","Ai phụ trách việc này?","Công việc"],["Let me write that down.","Để tôi ghi lại.","Công việc"],["The deadline is tomorrow morning.","Hạn chót là sáng mai.","Công việc"],["I'm almost done with it.","Tôi gần xong rồi.","Công việc"],["Can we move the meeting to Friday?","Dời cuộc họp sang thứ sáu được không?","Công việc"],["You did a great job.","Bạn làm tốt lắm.","Công việc"],["Let's call it a day.","Hôm nay làm tới đây thôi.","Công việc"],["I'm just looking around, thanks.","Tôi chỉ xem thôi, cảm ơn.","Mua sắm"],["Do you have this in black?","Cái này có màu đen không?","Mua sắm"],["Is there any discount today?","Hôm nay có giảm giá không?","Mua sắm"],["That's a really good deal.","Giá đó hời thật.","Mua sắm"],["It's a little tight on me.","Nó hơi chật với tôi.","Mua sắm"],["Where can I pay?","Tôi thanh toán ở đâu?","Mua sắm"],["I don't need a bag.","Tôi không cần túi.","Mua sắm"],["Can I return it if it doesn't fit?","Nếu không vừa tôi trả lại được không?","Mua sắm"],["Could you wrap it as a gift?","Bạn gói quà giúp được không?","Mua sắm"],["I'll think about it.","Để tôi suy nghĩ thêm.","Mua sắm"],["I'm so happy for you!","Tôi mừng cho bạn quá!","Cảm xúc"],["Don't worry about it.","Đừng lo về chuyện đó.","Cảm xúc"],["I'm a little nervous.","Tôi hơi hồi hộp.","Cảm xúc"],["That really surprised me.","Chuyện đó làm tôi bất ngờ thật.","Cảm xúc"],["What a relief!","Nhẹ cả người!","Cảm xúc"],["I didn't mean to upset you.","Tôi không cố ý làm bạn buồn.","Cảm xúc"],["Everything will be fine.","Mọi chuyện sẽ ổn thôi.","Cảm xúc"],["I'm proud of you.","Tôi tự hào về bạn.","Cảm xúc"],["It's not your fault.","Không phải lỗi của bạn.","Cảm xúc"],["I really needed that laugh.","Tôi thật sự cần một trận cười như vậy.","Cảm xúc"],["You look tired.","Trông bạn mệt đấy.","Sức khỏe"],["I didn't sleep well last night.","Tối qua tôi ngủ không ngon.","Sức khỏe"],["My throat hurts a little.","Tôi hơi đau họng.","Sức khỏe"],["Have you taken any medicine?","Bạn uống thuốc chưa?","Sức khỏe"],["You should see a doctor.","Bạn nên đi khám bác sĩ.","Sức khỏe"],["I'm allergic to seafood.","Tôi bị dị ứng hải sản.","Sức khỏe"],["Get some rest this weekend.","Cuối tuần này nghỉ ngơi đi nhé.","Sức khỏe"],["I feel much better now.","Giờ tôi thấy khỏe hơn nhiều.","Sức khỏe"],["I twisted my ankle yesterday.","Hôm qua tôi bị trật mắt cá chân.","Sức khỏe"],["Get well soon!","Mau khỏe nhé!","Sức khỏe"],["Can you hear me clearly?","Bạn nghe tôi rõ không?","Điện thoại"],["You're breaking up.","Tiếng bạn bị ngắt quãng.","Điện thoại"],["Let me call you back.","Để tôi gọi lại cho bạn.","Điện thoại"],["My phone is about to die.","Điện thoại tôi sắp hết pin.","Điện thoại"],["Did you get my message?","Bạn nhận được tin nhắn của tôi chưa?","Điện thoại"],["Sorry, I missed your call.","Xin lỗi, tôi lỡ cuộc gọi của bạn.","Điện thoại"],["Send me the address, please.","Gửi tôi địa chỉ nhé.","Điện thoại"],["I'll text you when I arrive.","Tôi sẽ nhắn khi tới nơi.","Điện thoại"],["You have the wrong number.","Bạn gọi nhầm số rồi.","Điện thoại"],["Hold on a second.","Chờ máy một chút.","Điện thoại"],["Are you free this evening?","Tối nay bạn rảnh không?","Kế hoạch"],["What time works for you?","Mấy giờ thì tiện cho bạn?","Kế hoạch"],["Let's meet in front of the station.","Gặp nhau trước nhà ga nhé.","Kế hoạch"],["I already have other plans.","Tôi có kế hoạch khác rồi.","Kế hoạch"],["Maybe some other time.","Để lần khác nhé.","Kế hoạch"],["Can I bring a friend?","Tôi dẫn theo một người bạn được không?","Kế hoạch"],["I'm looking forward to it.","Tôi rất mong đến lúc đó.","Kế hoạch"],["Something came up at work.","Có việc đột xuất ở công ty.","Kế hoạch"],["Let's play it by ear.","Cứ tùy tình hình mà tính.","Kế hoạch"],["Don't be late!","Đừng đến trễ nhé!","Kế hoạch"],["It's freezing this morning.","Sáng nay lạnh cóng.","Thời tiết"],["It looks like rain.","Trông như sắp mưa.","Thời tiết"],["Did you bring a raincoat?","Bạn có mang áo mưa không?","Thời tiết"],["The sun is finally out.","Cuối cùng cũng có nắng.","Thời tiết"],["It's too hot to go outside.","Nóng quá không ra ngoài nổi.","Thời tiết"],["There's a storm coming tonight.","Tối nay có bão.","Thời tiết"],["I love the smell of rain.","Tôi thích mùi của mưa.","Thời tiết"],["The streets are flooded again.","Đường lại ngập nữa rồi.","Thời tiết"],["What a beautiful sunset!","Hoàng hôn đẹp quá!","Thời tiết"],["It cools down at night.","Ban đêm trời mát hơn.","Thời tiết"],["Could you do me a favor?","Bạn giúp tôi một việc được không?","Nhờ giúp đỡ"],["Can you give me a hand?","Bạn phụ tôi một tay được không?","Nhờ giúp đỡ"],["How does this thing work?","Cái này dùng thế nào?","Nhờ giúp đỡ"],["Let me show you.","Để tôi chỉ cho bạn.","Nhờ giúp đỡ"],["Could you say that again?","Bạn nói lại được không?","Nhờ giúp đỡ"],["What does this word mean?","Từ này nghĩa là gì?","Nhờ giúp đỡ"],["I don't quite understand.","Tôi chưa hiểu lắm.","Nhờ giúp đỡ"],["That makes sense now.","Giờ thì hiểu rồi.","Nhờ giúp đỡ"],["I owe you one.","Tôi nợ bạn lần này nhé.","Nhờ giúp đỡ"],["You're a lifesaver!","Bạn cứu tôi rồi!","Nhờ giúp đỡ"],["What do you think?","Bạn nghĩ sao?","Ý kiến"],["I totally agree with you.","Tôi hoàn toàn đồng ý với bạn.","Ý kiến"],["I'm not so sure about that.","Tôi không chắc về chuyện đó lắm.","Ý kiến"],["It depends on the price.","Còn tùy vào giá.","Ý kiến"],["That's a good point.","Ý đó hay đấy.","Ý kiến"],["Let me put it another way.","Để tôi nói cách khác.","Ý kiến"],["It's worth a try.","Đáng để thử đấy.","Ý kiến"],["Either one is fine with me.","Cái nào tôi cũng được.","Ý kiến"],["I changed my mind.","Tôi đổi ý rồi.","Ý kiến"],["You can't be serious!","Bạn không đùa đấy chứ!","Ý kiến"],["I had a long day.","Hôm nay là một ngày dài.","Cuối ngày"],["Let's watch something funny.","Xem gì đó hài hài đi.","Cuối ngày"],["Did you lock the door?","Bạn khóa cửa chưa?","Cuối ngày"],["Turn the volume down a little.","Vặn nhỏ tiếng xuống chút.","Cuối ngày"],["I'm getting sleepy.","Tôi buồn ngủ rồi.","Cuối ngày"],["Set an alarm for six thirty.","Đặt báo thức sáu rưỡi nhé.","Cuối ngày"],["Don't stay up too late.","Đừng thức khuya quá.","Cuối ngày"],["Tomorrow is another day.","Ngày mai lại là một ngày mới.","Cuối ngày"],["Sweet dreams.","Mơ đẹp nhé.","Cuối ngày"],["See you in the morning.","Sáng mai gặp lại.","Cuối ngày"]];
@@ -951,9 +949,14 @@ function setPhase(t){
 function showMeter(on){$("#meterBox").hidden=!on;if(!on)setMeter(0)}
 function setMeter(v){$("#meter").style.width=Math.round(v*100)+"%"}
 function setPS(s){try{navigator.mediaSession.playbackState=s}catch(e){}}
-const STEP_LABELS={listen:["Nghe 1×","0.75×","Nghĩa","Nghe 1×","Bạn nói"],full:["Nghe 1×","Đọc 1","0.75×","0.6×","Nghe 1×","Đọc cuối"]};
-function setSteps(it){$("#steps").innerHTML=STEP_LABELS[it&&it.quick?"listen":"full"].map(x=>`<span>${x}</span>`).join("")}
-function setStep(k){P.step=k;[...$("#steps").children].forEach((el,i)=>{el.className=i===k?"on":i<k?"ok":""})}
+/* the only description of a sentence's route; [label, you speak in this step] */
+const ROUTE={quick:[["Nghe",0],["Nghe chậm",0],["Nghe nghĩa",0],["Nghe lại",0],["Bạn nói",1]],
+  full:[["Nghe",0],["Đọc lần đầu",1],["Chậm 0.75×",1],["Chậm 0.6×",1],["Nghe lại",0],["Đọc lần cuối",1]]};
+const routeHTML=k=>ROUTE[k].map(([t,s],i)=>`<span class="${s?"sp":""}"><b>${i+1}</b>${t}</span>`).join("");
+const PART={quick:["Phần 1: Khởi động","câu ngắn"],full:["Phần 2: Luyện kỹ","câu theo trình độ"]};
+const partOf=it=>it&&it.quick?"quick":"full";
+function setSteps(it){$("#steps").innerHTML=routeHTML(partOf(it))}
+function setStep(k){P.step=k;[...$("#steps").children].forEach((el,i)=>{el.classList.toggle("on",i===k);el.classList.toggle("ok",i<k)})}
 function showSentence(it,phaseAfterFirst){
   const mode=state.set.showText;
   const show=mode==="always"||(mode==="after"&&phaseAfterFirst);
@@ -962,9 +965,9 @@ function showSentence(it,phaseAfterFirst){
 }
 function renderPlayer(){
   const L=P.lesson,n=L.items.length,it=L.items[P.i];
-  $("#plTitle").textContent=`${L.label} · câu ${Math.min(P.i+1,n)}/${n}`;
-  $("#plTag").hidden=!(it&&(it.review||it.quick));$("#plTag").textContent=it&&it.quick?"khởi động":"ôn lại";
-  $("#dots").innerHTML=L.items.map((x,k)=>`<i class="${k<P.i?"done":k===P.i?"cur":""}"></i>`).join("");
+  $("#plPart").textContent=L.set?PART[partOf(it)][0]:L.label;$("#plTitle").textContent=`${L.set?L.level+" · ":""}câu ${Math.min(P.i+1,n)}/${n}`;
+  $("#plTag").hidden=!(it&&it.review);
+  $("#dots").innerHTML=L.items.map((x,k)=>`<i class="${k<P.i?"done":k===P.i?"cur":""}${k&&L.items[k-1].quick&&!x.quick?" gap":""}"></i>`).join("");
   $("#cPlay").textContent=P.paused?"Tiếp tục":"Tạm dừng";
   if(it&&"mediaSession" in navigator&&window.MediaMetadata){try{navigator.mediaSession.metadata=new MediaMetadata({title:it.en,artist:"Shadowing · "+L.label,album:`Câu ${P.i+1}/${n}`})}catch(e){}}
 }
@@ -1078,20 +1081,20 @@ async function doSentence(it,idx,tok){
   const alive=()=>tok===P.token,R=P.res[idx]={},Lsn=P.lesson;
   $("#sentResult").innerHTML="";$("#heard").textContent="";
   logEv("câu",(idx+1)+(it.review?" (ôn)":"")+": "+it.en.slice(0,48));
-  setStep(0);showSentence(it,false);setPhase("Nghe câu mẫu");
+  setStep(0);showSentence(it,false);setPhase("Nghe câu");
   await speak(it.en,1);if(!alive())return false;
   if(state.set.vi&&it.vi){await sleep(200);setPhase("Nghĩa");await speak(it.vi,1.05,"vi-VN");if(!alive())return false}
-  setStep(1);const a=await turn(it,"Lần đầu: đọc lại cả câu",true,tok);if(!a)return false;
+  setStep(1);const a=await turn(it,"Đọc lần đầu",true,tok);if(!a)return false;
   const firstP=a.clip?null:(a.pending||Promise.resolve(noneRes(it)));
   showSentence(it,true);
   for(let k=0;k<SPEEDS.length;k++){
-    setStep(2+k);setPhase(`Nghe chậm ${SPEEDS[k]}×`);await sleep(250);
+    setStep(2+k);setPhase(`Chậm ${SPEEDS[k]}×: nghe`);await sleep(250);
     await speak(it.en,SPEEDS[k]);if(!alive())return false;
-    const x=await turn(it,"Đọc lại theo nhịp chậm",false,tok);if(!x)return false;
+    const x=await turn(it,`Chậm ${SPEEDS[k]}×: đọc theo`,false,tok);if(!x)return false;
   }
-  setStep(4);setPhase("Nghe lại ở tốc độ gốc");await sleep(250);
+  setStep(4);setPhase("Nghe lại");await sleep(250);
   await speak(it.en,1);if(!alive())return false;
-  setStep(5);const b=await turn(it,"Lần cuối: đọc ở tốc độ gốc",true,tok);if(!b)return false;
+  setStep(5);const b=await turn(it,"Đọc lần cuối",true,tok);if(!b)return false;
   if(a.clip||b.clip){ // scoring after the set: keep both recordings, also on disk
     R.deferred=true;R.clips={f:a.clip||{none:1},l:b.clip||{none:1}};
     const key=clipKey(Lsn,idx);
@@ -1121,14 +1124,14 @@ async function doListen(it,idx,tok){
   const alive=()=>tok===P.token,R=P.res[idx]={},Lsn=P.lesson;
   $("#sentResult").innerHTML="";$("#heard").textContent="";
   logEv("nghe",(idx+1)+": "+it.en.slice(0,48));
-  const plan=[["Nghe câu",it.en,1,"en-US"],["Nghe chậm",it.en,0.75,"en-US"],["Nghĩa tiếng Việt",it.vi,1.05,"vi-VN"],["Nghe lại",it.en,1,"en-US"]];
+  const plan=[["Nghe câu",it.en,1,"en-US"],["Nghe chậm",it.en,0.75,"en-US"],["Nghe nghĩa tiếng Việt",it.vi,1.05,"vi-VN"],["Nghe lại",it.en,1,"en-US"]];
   for(let k=0;k<plan.length;k++){
     const [lab,txt,rate,lang]=plan[k];
     setStep(k);showSentence(it,k>0);setPhase(lab);
     await speak(txt,rate,lang);if(!alive())return false;
     await sleep(450);if(!alive())return false;
   }
-  setStep(4);const b=await turn(it,"Đến lượt bạn: nói lại câu",true,tok);if(!b)return false;
+  setStep(4);const b=await turn(it,"Bạn nói lại câu",true,tok);if(!b)return false;
   if(b.clip){
     R.deferred=true;R.clips={l:b.clip};
     const key=clipKey(Lsn,idx);Lsn.set.res[idx]={pending:1};save();clipPut(key+"|l",b.clip);
@@ -1888,6 +1891,7 @@ function renderStart(){
   const d=daySet(state.level),n=d.items.length,rv=d.items.filter(x=>x.review).length;
   $("#lessonTitle").textContent=d.done?(d.round>1?`Xong bài thêm ${d.round-1}`:"Xong Bài hôm nay"):(d.round>1?`Bài thêm ${d.round-1}`:"Bài hôm nay");
   $("#lessonMeta").textContent=`${d.ref?"Vừa làm mới · ":d.isNew&&d.round===1?"Mới hôm nay: "+[...new Set(d.items.filter(x=>!x.review&&!x.quick).map(x=>x.topic).filter(Boolean))][0]+" · ":"Mới hôm nay · "}${LEVEL_NAME[state.level]} (${state.level}) · ${n} câu${rv?`, ${rv} câu ôn`:""} · khoảng ${Math.round(d.items.reduce((a,x)=>a+(x.quick?0.5:1.3),0))} phút`+(d.i>0&&!d.done?` · đã xong ${d.i}/${n}`:"");
+  $("#route").innerHTML=["quick","full"].map(k=>{const c=d.items.filter(x=>partOf(x)===k).length;return c?`<div class="part"><p><b>${PART[k][0]}</b><span class="muted small">${c} ${PART[k][1]}${d.i>0&&!d.done&&partOf(d.items[d.i])===k?" · đang học":""}</span></p><div class="steps">${routeHTML(k)}</div></div>`:""}).join("")+`<p class="muted small key"><i></i>Ô màu này là lúc bạn nói. Câu nào cũng đi đủ các bước theo thứ tự trên.</p>`;
   const next=d.items[d.done?0:Math.min(d.i,n-1)];
   $("#preview").hidden=d.done||!next;
   $("#preview").textContent=next?next.en:"";
