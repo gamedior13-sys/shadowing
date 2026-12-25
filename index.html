@@ -184,6 +184,15 @@ table.board td:nth-child(3),table.board td:nth-child(4),table.board th:nth-child
 [data-skin=neon] .panel{border-radius:10px}[data-skin=neon] .btn.model{background:transparent;color:var(--model);box-shadow:0 0 12px rgba(61,242,255,.55),inset 0 0 12px rgba(61,242,255,.25)}[data-skin=neon] .btn.you{background:transparent;color:#ff8ed6;box-shadow:0 0 12px rgba(255,95,196,.55),inset 0 0 12px rgba(255,95,196,.25)}[data-skin=neon] h2{text-shadow:0 0 12px rgba(61,242,255,.7)}
 [data-skin=pixel] body{--sans:"VT323","Be Vietnam Pro",monospace;font-size:19px;letter-spacing:.01em}[data-skin=pixel] :is(.panel,.btn,nav.tabs,nav.tabs button,.chip,.seg,.note,.metric,textarea,input,.skin,.petc,.bdg div,.subnav,.subnav button,.qb,.qb i,.stage){border-radius:0!important}[data-skin=pixel] .panel{border-width:3px}[data-skin=pixel] .btn{border-width:3px;border-color:#120c2c;box-shadow:inset -3px -3px 0 rgba(0,0,0,.25),inset 3px 3px 0 rgba(255,255,255,.3);font-size:1.1rem}[data-skin=pixel] .btn.ghost{border-color:var(--ink);box-shadow:none}[data-skin=pixel] .btn:active{transform:translate(2px,2px)}[data-skin=pixel] nav.tabs button{font-size:1.02rem}
 [data-skin=anime] :is(.panel){border-width:2px;border-radius:20px}[data-skin=anime] .btn{border-radius:999px}[data-skin=sakura] :is(.panel){border-radius:24px}[data-skin=sakura] .btn{border-radius:999px}[data-skin=ocean] .btn,[data-skin=sun] .btn{border-radius:999px}[data-skin=snow] .panel{border-radius:20px}[data-skin=dragon] .panel{border-radius:4px;margin-top:20px}[data-skin=dragon] .btn{border-radius:4px}
+/* learner */
+#hello{margin:0 0 4px;color:var(--you);font-weight:700}.praise{font-weight:700;font-size:1.05rem;margin:8px 0}
+#ask{width:min(400px,calc(100vw - 32px));margin:max(24px,9vh) auto auto;border:1px solid var(--edge,var(--line));border-radius:20px;padding:22px 20px;color:var(--ink);background:linear-gradient(var(--surface),var(--surface)),var(--bg);box-shadow:0 24px 60px rgba(0,0,0,.4)}
+#ask::backdrop{background:rgba(10,12,30,.6)}
+#ask h2{font-size:1.35rem;margin:0 0 14px}#ask label,#ask .lb{display:block;font-weight:600;margin:0 0 6px}
+#askName{width:100%;border:1.5px solid var(--line);border-radius:11px;background:var(--bg);color:var(--ink);font:600 1.1rem var(--sans);padding:12px 14px;margin-bottom:16px}
+#askName:focus-visible{outline:3px solid var(--model);outline-offset:1px}
+#askCalls{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}#askCalls .chip{min-height:46px}
+#askSay{color:var(--you);font-weight:600;margin:14px 0;overflow-wrap:anywhere}#ask .btn{width:100%;margin-bottom:8px}#askNote{margin:4px 0 0}
 /* shop */
 .subnav{display:flex;gap:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:4px;margin-bottom:14px}
 .subnav button{flex:1 1 auto;border:0;background:transparent;color:var(--muted);font:600 .86rem var(--sans);padding:9px 4px;border-radius:9px;cursor:pointer;white-space:nowrap}
@@ -235,6 +244,7 @@ table.board td:nth-child(3),table.board td:nth-child(4),table.board th:nth-child
       <button id="gBar" type="button" aria-label="Mở nhiệm vụ và phần thưởng"></button>
       <div class="warn" id="crashBox" hidden style="margin:0 0 14px"><p id="crashMsg" style="margin:0 0 8px"></p><button class="btn ghost" id="crashHide" style="min-height:38px;padding:4px 14px">Đã hiểu</button></div>
       <div class="panel">
+        <p id="hello"></p>
         <h2 id="lessonTitle">Bài hôm nay</h2>
         <p class="muted small" id="lessonMeta"></p>
         <div class="levels" role="group" aria-label="Trình độ">
@@ -319,6 +329,10 @@ table.board td:nth-child(3),table.board td:nth-child(4),table.board th:nth-child
       <div class="row"><button class="btn ghost" id="preload">Tải bộ nhận giọng ngay</button></div>
     </div>
     <div class="panel">
+      <h2>Người học</h2>
+      <div class="opt"><span><b id="meNow"></b><small class="muted">Tên và cách app gọi bạn</small></span><button class="btn ghost" id="meEdit">Đổi</button></div>
+    </div>
+    <div class="panel">
       <h2>Hiển thị và giọng đọc</h2>
       <div class="opt"><span>Nền động và pet<small class="muted">Tắt nếu máy nóng hoặc chậm</small></span><div class="seg" data-opt="fx"><button data-v="0">Tắt</button><button data-v="1">Bật</button></div></div>
       <div class="opt"><span>Hiện chữ câu đang luyện</span><div class="seg" data-opt="showText"><button data-v="always">Luôn</button><button data-v="after">Sau lần đầu</button><button data-v="never">Ẩn</button></div></div>
@@ -344,6 +358,17 @@ table.board td:nth-child(3),table.board td:nth-child(4),table.board th:nth-child
 
 <div id="petBox" hidden aria-hidden="true"><div id="petSay" hidden></div><canvas id="petCv"></canvas></div>
 <div id="pvBar" hidden></div>
+<dialog id="ask" aria-labelledby="askTitle"><form id="askForm" novalidate>
+  <h2 id="askTitle"></h2>
+  <label for="askName">Bạn tên là gì?</label>
+  <input id="askName" type="text" maxlength="20" autocomplete="given-name" autocapitalize="words" enterkeyhint="go" placeholder="Ví dụ: Lan">
+  <p class="lb" id="askCallLb">Bạn muốn được gọi là</p>
+  <div id="askCalls" role="group" aria-labelledby="askCallLb"></div>
+  <p id="askSay" aria-live="polite"></p>
+  <button class="btn model" id="askOk" type="submit"></button>
+  <button class="btn ghost" id="askSkip" type="button"></button>
+  <p class="small muted" id="askNote"></p>
+</form></dialog>
 <div id="toast" role="status" aria-live="polite"></div>
 <div id="pocket" hidden role="dialog" aria-label="Màn hình đã khóa cảm ứng">
   <div id="pkPhase"></div>
@@ -352,7 +377,7 @@ table.board td:nth-child(3),table.board td:nth-child(4),table.board th:nth-child
 </div>
 
 <script>
-const APP_VERSION="3.3";
+const APP_VERSION="3.4";
 const TF_URL="https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2";
 const MODELS={tiny:"Xenova/whisper-tiny.en",base:"Xenova/whisper-base.en"};
 const LISTEN_BANK=[["Hi, long time no see!","Chào, lâu rồi không gặp!","Chào hỏi"],["How was your day?","Ngày hôm nay của bạn thế nào?","Chào hỏi"],["I'm doing pretty well, thanks.","Tôi khá ổn, cảm ơn.","Chào hỏi"],["You look great today.","Hôm nay trông bạn tuyệt lắm.","Chào hỏi"],["What are you up to?","Bạn đang làm gì đấy?","Chào hỏi"],["Nothing much, just resting.","Không có gì, chỉ nghỉ ngơi thôi.","Chào hỏi"],["Say hi to your family for me.","Cho tôi gửi lời chào gia đình bạn nhé.","Chào hỏi"],["I have to go now.","Giờ tôi phải đi rồi.","Chào hỏi"],["Let's catch up again soon.","Sớm gặp lại nói chuyện nhé.","Chào hỏi"],["Take care of yourself.","Giữ gìn sức khỏe nhé.","Chào hỏi"],["Can you turn off the lights?","Bạn tắt đèn giúp được không?","Ở nhà"],["Someone is knocking on the door.","Có ai đó đang gõ cửa.","Ở nhà"],["I can't find my keys.","Tôi không tìm thấy chìa khóa.","Ở nhà"],["They're on the kitchen table.","Chúng ở trên bàn bếp.","Ở nhà"],["The washing machine is making a strange noise.","Máy giặt kêu lạ quá.","Ở nhà"],["Whose turn is it to wash the dishes?","Đến lượt ai rửa chén?","Ở nhà"],["I'll take out the trash.","Để tôi đi đổ rác.","Ở nhà"],["Please close the window, it's cold.","Đóng cửa sổ giúp, lạnh quá.","Ở nhà"],["We're out of milk again.","Lại hết sữa rồi.","Ở nhà"],["Let's order some food tonight.","Tối nay gọi đồ ăn đi.","Ở nhà"],["Are you hungry yet?","Bạn đói chưa?","Ăn uống"],["I'm starving.","Tôi đói lắm rồi.","Ăn uống"],["Could I see the menu, please?","Cho tôi xem thực đơn được không?","Ăn uống"],["I'll have the same as her.","Cho tôi món giống cô ấy.","Ăn uống"],["No ice for me, please.","Của tôi không đá nhé.","Ăn uống"],["It smells so good in here.","Ở đây thơm quá.","Ăn uống"],["Do you want to share a dessert?","Bạn muốn ăn chung món tráng miệng không?","Ăn uống"],["This is too salty for me.","Món này mặn quá với tôi.","Ăn uống"],["Could we have the bill, please?","Cho chúng tôi xin hóa đơn.","Ăn uống"],["Keep the change.","Không cần thối lại đâu.","Ăn uống"],["Where are you right now?","Bây giờ bạn đang ở đâu?","Đi lại"],["I'm stuck in traffic.","Tôi đang bị kẹt xe.","Đi lại"],["I'll be there in ten minutes.","Mười phút nữa tôi tới.","Đi lại"],["Should I take a taxi or a bus?","Tôi nên đi taxi hay xe buýt?","Đi lại"],["Please drop me off at the corner.","Cho tôi xuống ở góc đường nhé.","Đi lại"],["You just missed the last bus.","Bạn vừa lỡ chuyến xe buýt cuối.","Đi lại"],["Drive slowly, the road is wet.","Chạy chậm thôi, đường ướt đấy.","Đi lại"],["I need to fill up the tank.","Tôi cần đổ đầy xăng.","Đi lại"],["Is this seat taken?","Chỗ này có ai ngồi chưa?","Đi lại"],["We got a little lost.","Chúng tôi bị lạc một chút.","Đi lại"],["I'm running a bit late today.","Hôm nay tôi đến trễ một chút.","Công việc"],["Do you have a minute?","Bạn có rảnh một phút không?","Công việc"],["I'll get back to you soon.","Tôi sẽ trả lời bạn sớm.","Công việc"],["Who is in charge of this?","Ai phụ trách việc này?","Công việc"],["Let me write that down.","Để tôi ghi lại.","Công việc"],["The deadline is tomorrow morning.","Hạn chót là sáng mai.","Công việc"],["I'm almost done with it.","Tôi gần xong rồi.","Công việc"],["Can we move the meeting to Friday?","Dời cuộc họp sang thứ sáu được không?","Công việc"],["You did a great job.","Bạn làm tốt lắm.","Công việc"],["Let's call it a day.","Hôm nay làm tới đây thôi.","Công việc"],["I'm just looking around, thanks.","Tôi chỉ xem thôi, cảm ơn.","Mua sắm"],["Do you have this in black?","Cái này có màu đen không?","Mua sắm"],["Is there any discount today?","Hôm nay có giảm giá không?","Mua sắm"],["That's a really good deal.","Giá đó hời thật.","Mua sắm"],["It's a little tight on me.","Nó hơi chật với tôi.","Mua sắm"],["Where can I pay?","Tôi thanh toán ở đâu?","Mua sắm"],["I don't need a bag.","Tôi không cần túi.","Mua sắm"],["Can I return it if it doesn't fit?","Nếu không vừa tôi trả lại được không?","Mua sắm"],["Could you wrap it as a gift?","Bạn gói quà giúp được không?","Mua sắm"],["I'll think about it.","Để tôi suy nghĩ thêm.","Mua sắm"],["I'm so happy for you!","Tôi mừng cho bạn quá!","Cảm xúc"],["Don't worry about it.","Đừng lo về chuyện đó.","Cảm xúc"],["I'm a little nervous.","Tôi hơi hồi hộp.","Cảm xúc"],["That really surprised me.","Chuyện đó làm tôi bất ngờ thật.","Cảm xúc"],["What a relief!","Nhẹ cả người!","Cảm xúc"],["I didn't mean to upset you.","Tôi không cố ý làm bạn buồn.","Cảm xúc"],["Everything will be fine.","Mọi chuyện sẽ ổn thôi.","Cảm xúc"],["I'm proud of you.","Tôi tự hào về bạn.","Cảm xúc"],["It's not your fault.","Không phải lỗi của bạn.","Cảm xúc"],["I really needed that laugh.","Tôi thật sự cần một trận cười như vậy.","Cảm xúc"],["You look tired.","Trông bạn mệt đấy.","Sức khỏe"],["I didn't sleep well last night.","Tối qua tôi ngủ không ngon.","Sức khỏe"],["My throat hurts a little.","Tôi hơi đau họng.","Sức khỏe"],["Have you taken any medicine?","Bạn uống thuốc chưa?","Sức khỏe"],["You should see a doctor.","Bạn nên đi khám bác sĩ.","Sức khỏe"],["I'm allergic to seafood.","Tôi bị dị ứng hải sản.","Sức khỏe"],["Get some rest this weekend.","Cuối tuần này nghỉ ngơi đi nhé.","Sức khỏe"],["I feel much better now.","Giờ tôi thấy khỏe hơn nhiều.","Sức khỏe"],["I twisted my ankle yesterday.","Hôm qua tôi bị trật mắt cá chân.","Sức khỏe"],["Get well soon!","Mau khỏe nhé!","Sức khỏe"],["Can you hear me clearly?","Bạn nghe tôi rõ không?","Điện thoại"],["You're breaking up.","Tiếng bạn bị ngắt quãng.","Điện thoại"],["Let me call you back.","Để tôi gọi lại cho bạn.","Điện thoại"],["My phone is about to die.","Điện thoại tôi sắp hết pin.","Điện thoại"],["Did you get my message?","Bạn nhận được tin nhắn của tôi chưa?","Điện thoại"],["Sorry, I missed your call.","Xin lỗi, tôi lỡ cuộc gọi của bạn.","Điện thoại"],["Send me the address, please.","Gửi tôi địa chỉ nhé.","Điện thoại"],["I'll text you when I arrive.","Tôi sẽ nhắn khi tới nơi.","Điện thoại"],["You have the wrong number.","Bạn gọi nhầm số rồi.","Điện thoại"],["Hold on a second.","Chờ máy một chút.","Điện thoại"],["Are you free this evening?","Tối nay bạn rảnh không?","Kế hoạch"],["What time works for you?","Mấy giờ thì tiện cho bạn?","Kế hoạch"],["Let's meet in front of the station.","Gặp nhau trước nhà ga nhé.","Kế hoạch"],["I already have other plans.","Tôi có kế hoạch khác rồi.","Kế hoạch"],["Maybe some other time.","Để lần khác nhé.","Kế hoạch"],["Can I bring a friend?","Tôi dẫn theo một người bạn được không?","Kế hoạch"],["I'm looking forward to it.","Tôi rất mong đến lúc đó.","Kế hoạch"],["Something came up at work.","Có việc đột xuất ở công ty.","Kế hoạch"],["Let's play it by ear.","Cứ tùy tình hình mà tính.","Kế hoạch"],["Don't be late!","Đừng đến trễ nhé!","Kế hoạch"],["It's freezing this morning.","Sáng nay lạnh cóng.","Thời tiết"],["It looks like rain.","Trông như sắp mưa.","Thời tiết"],["Did you bring a raincoat?","Bạn có mang áo mưa không?","Thời tiết"],["The sun is finally out.","Cuối cùng cũng có nắng.","Thời tiết"],["It's too hot to go outside.","Nóng quá không ra ngoài nổi.","Thời tiết"],["There's a storm coming tonight.","Tối nay có bão.","Thời tiết"],["I love the smell of rain.","Tôi thích mùi của mưa.","Thời tiết"],["The streets are flooded again.","Đường lại ngập nữa rồi.","Thời tiết"],["What a beautiful sunset!","Hoàng hôn đẹp quá!","Thời tiết"],["It cools down at night.","Ban đêm trời mát hơn.","Thời tiết"],["Could you do me a favor?","Bạn giúp tôi một việc được không?","Nhờ giúp đỡ"],["Can you give me a hand?","Bạn phụ tôi một tay được không?","Nhờ giúp đỡ"],["How does this thing work?","Cái này dùng thế nào?","Nhờ giúp đỡ"],["Let me show you.","Để tôi chỉ cho bạn.","Nhờ giúp đỡ"],["Could you say that again?","Bạn nói lại được không?","Nhờ giúp đỡ"],["What does this word mean?","Từ này nghĩa là gì?","Nhờ giúp đỡ"],["I don't quite understand.","Tôi chưa hiểu lắm.","Nhờ giúp đỡ"],["That makes sense now.","Giờ thì hiểu rồi.","Nhờ giúp đỡ"],["I owe you one.","Tôi nợ bạn lần này nhé.","Nhờ giúp đỡ"],["You're a lifesaver!","Bạn cứu tôi rồi!","Nhờ giúp đỡ"],["What do you think?","Bạn nghĩ sao?","Ý kiến"],["I totally agree with you.","Tôi hoàn toàn đồng ý với bạn.","Ý kiến"],["I'm not so sure about that.","Tôi không chắc về chuyện đó lắm.","Ý kiến"],["It depends on the price.","Còn tùy vào giá.","Ý kiến"],["That's a good point.","Ý đó hay đấy.","Ý kiến"],["Let me put it another way.","Để tôi nói cách khác.","Ý kiến"],["It's worth a try.","Đáng để thử đấy.","Ý kiến"],["Either one is fine with me.","Cái nào tôi cũng được.","Ý kiến"],["I changed my mind.","Tôi đổi ý rồi.","Ý kiến"],["You can't be serious!","Bạn không đùa đấy chứ!","Ý kiến"],["I had a long day.","Hôm nay là một ngày dài.","Cuối ngày"],["Let's watch something funny.","Xem gì đó hài hài đi.","Cuối ngày"],["Did you lock the door?","Bạn khóa cửa chưa?","Cuối ngày"],["Turn the volume down a little.","Vặn nhỏ tiếng xuống chút.","Cuối ngày"],["I'm getting sleepy.","Tôi buồn ngủ rồi.","Cuối ngày"],["Set an alarm for six thirty.","Đặt báo thức sáu rưỡi nhé.","Cuối ngày"],["Don't stay up too late.","Đừng thức khuya quá.","Cuối ngày"],["Tomorrow is another day.","Ngày mai lại là một ngày mới.","Cuối ngày"],["Sweet dreams.","Mơ đẹp nhé.","Cuối ngày"],["See you in the morning.","Sáng mai gặp lại.","Cuối ngày"]];
@@ -516,7 +541,8 @@ function align(target,said){
   for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=a[i]===b[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
   const flags=new Array(n).fill(false);let i=0,j=0;
   while(i<n&&j<m){if(a[i]===b[j]){flags[i]=true;i++;j++}else if(dp[i+1][j]>=dp[i][j+1])i++;else j++}
-  const matched=dp[0][0],extra=Math.max(0,m-matched);
+  let matched=dp[0][0],extra=Math.max(0,m-matched);const nw=isNameWord(target);
+  if(nw&&matched)for(let k=nw[0];k<nw[1];k++)if(!flags[k]){flags[k]=true;matched++;if(extra)extra--}
   const score=n?Math.max(0,Math.round(100*matched/(n+0.5*extra))):0;
   return {flags,score};
 }
@@ -589,7 +615,7 @@ function genSentences(key,m,seen){
 }
 function poolFor(level){
   const out=[],seen=new Set();
-  const push=l=>{for(const p of (l.s||[])){const en=p&&p[0];if(!en)continue;const id=sid(level,en);if(seen.has(id))continue;seen.add(id);out.push({id,en,vi:p[1]||"",topic:l.topic||"",date:l.date})}};
+  const push=l=>{for(const p of (l.s||[])){const en=p&&p[0];if(!en)continue;const id=sid(level,en);if(seen.has(id))continue;seen.add(id);out.push({id,...ownName(en,p[1]||""),topic:l.topic||"",date:l.date})}};
   DAILY.filter(l=>l.level===level&&l.date<=dayKey()).sort((a,b)=>b.date.localeCompare(a.date)).forEach(push);
   (BANK[level]||[]).forEach(push);
   return out;
@@ -600,7 +626,7 @@ function buildSet(level,skip=[]){
   const today=dayKey(),pool=poolFor(level),sk=new Set(skip);
   const fresh=pool.filter(p=>!state.att[p.id]&&!sk.has(p.id));
   const old=Object.entries(state.att).filter(([id,a])=>a.level===level&&a.lastDate!==today&&!sk.has(id))
-    .map(([id,a])=>({id,en:a.en,vi:a.vi||"",topic:a.topic||"",a}));
+    .map(([id,a])=>({id,en:a.en,vi:a.vi||"",topic:a.topic||"",nm:a.nm,a}));
   const byScore=(x,y)=>attScore(x.a)-attScore(y.a)||String(x.a.lastDate).localeCompare(String(y.a.lastDate));
   // review: lowest scores first, preferring sentences rested for 2+ days
   const rested=old.filter(o=>daysBetween(o.a.lastDate,today)>=2).sort(byScore);
@@ -613,8 +639,8 @@ function buildSet(level,skip=[]){
     const ids=new Set(review.map(r=>r.id));
     review=review.concat(old.filter(o=>!ids.has(o.id)).sort((x,y)=>String(x.a.lastDate).localeCompare(String(y.a.lastDate))).slice(0,nNew-news.length));
   }
-  const N=news.map(n=>({id:n.id,en:n.en,vi:n.vi,topic:n.topic,review:false}));
-  const R=review.map(r=>({id:r.id,en:r.en,vi:r.vi,topic:r.topic,review:true}));
+  const N=news.map(n=>({id:n.id,en:n.en,vi:n.vi,topic:n.topic,nm:n.nm,review:false}));
+  const R=review.map(r=>({id:r.id,en:r.en,vi:r.vi,topic:r.topic,nm:r.nm,review:true}));
   const items=[];let ri=0;
   N.forEach((n,k)=>{items.push(n);if(k%2===1&&ri<Math.min(REVIEW_N,R.length))items.push(R[ri++])});
   while(ri<R.length)items.push(R[ri++]);
@@ -1124,7 +1150,7 @@ function onScored(L,idx,it,f,l){
   gameScored(L,idx,f,l);
   if(L.set)L.set.res[idx]={f:f?f.score:null,l:l.score,hf:f&&f.heard||"",hl:l.heard||"",w:l.wpm||0};
   if(L.kind==="daily"&&it.id&&!it.quick){
-    const a=state.att[it.id]||{level:L.level,en:it.en,vi:it.vi,topic:it.topic,n:0,hist:[]};
+    const a=state.att[it.id]||{level:L.level,en:it.en,vi:it.vi,topic:it.topic,nm:it.nm,n:0,hist:[]};
     a.n=(a.n||0)+1;a.first=f.score;a.final=l.score;a.lastDate=dayKey();
     a.hist=(a.hist||[]).concat([[dayKey(),f.score,l.score]]).slice(-8);
     state.att[it.id]=a;
@@ -1172,6 +1198,7 @@ function renderBoard(){
   S.innerHTML=`<div class="panel"><h2>Bảng điểm · ${esc(L.label)}</h2>
    <p class="muted small">${L.items.length} câu${L.kind==="daily"?` · ${L.items.filter(x=>x.review).length} câu ôn`:""}${st.pending?` · còn ${st.pending} câu chưa chấm`:""}</p>
    ${P.boardStatus?`<p class="small" style="color:var(--you);font-weight:600">${esc(P.boardStatus)}</p>`:""}
+   ${st.La!=null&&!st.pending&&state.me?`<p class="praise">${esc(talk(st.La>=90?"{Who} nói rất chuẩn!":st.La>=75?"{Who} làm tốt lắm, giữ phong độ nhé!":"{Who} cố lên, nghe chậm lại một chút là được!"))}</p>`:""}
    ${gainLine(L)}
    <div class="compare">
     <div class="metric"><div class="v" style="color:var(--model)">${st.F!=null?st.F+"%":"–"}</div><div class="l">Lần đầu · trung bình</div></div>
@@ -1461,7 +1488,7 @@ function viewQuest(g){
 function viewPet(g){
   const own=g.pets||{},free=!Object.keys(own).length,cur=PETS.find(p=>p[0]===g.pet),l=cur&&petLv(own[g.pet]);
   return `${cur?`<div class="panel"><div class="stage"><canvas id="petStage"></canvas></div>
-    <div class="rk"><div><h2>${cur[1]}</h2><span class="muted small">${MOOD[petMood()]}</span></div><b>Cấp ${l.l}</b></div>
+    <div class="rk"><div><h2>${cur[1]}</h2><span class="muted small">${esc(talk(MOOD[petMood()]))}</span></div><b>Cấp ${l.l}</b></div>
     <div class="qb" style="height:10px"><i style="width:${l.need?100*l.x/l.need:100}%"></i></div>
     <p class="small muted" style="margin:6px 0 12px">${l.need?`Còn ${l.need-l.x} điểm nuôi để lên cấp ${l.l+1}. Mỗi câu bạn luyện được 1 điểm.`:"Đã đạt cấp cao nhất."}</p>
     <div class="food">${FOODS.map(([n,c,x],i)=>`<button class="btn ghost" data-act="feed:${i}" ${g.xu<c||!l.need?"disabled":""}><b>${n}</b><small>${c} xu · +${x} điểm</small></button>`).join("")}</div>
@@ -1814,8 +1841,8 @@ function petOf(id){const g=G();return g.pets&&g.pets[id]}
 function petLv(p){let l=1,x=p?p.xp:0;while(l<PET_MAX&&x>=petLvNeed(l)){x-=petLvNeed(l);l++}return{l,x,need:l<PET_MAX?petLvNeed(l):0}}
 function lastDay(){const d=state.sessions.length?state.sessions[state.sessions.length-1].date:null,g=G(),w=g.week&&g.week.days.length?g.week.days[g.week.days.length-1]:null;return d&&w?(d>w?d:w):d||w}
 function petMood(){const d=lastDay();if(!d)return"new";const n=daysBetween(d,dayKey());if(n>=2)return"sleepy";const s=state.sessions[state.sessions.length-1];return n===0?(s&&(s.last!=null?s.last:s.quick)>=80?"happy":"good"):"wait"}
-const MOOD={new:"Đang háo hức chờ bài đầu tiên",happy:"Rất vui vì bạn vừa đạt điểm cao",good:"Vui vì hôm nay bạn đã luyện",wait:"Đang chờ bạn luyện hôm nay",sleepy:"Buồn ngủ vì lâu rồi bạn chưa luyện"};
-const SAY={new:["Mình bắt đầu nhé!","Bấm Bắt đầu đi!"],happy:["Điểm cao quá!","Bạn giỏi thật!","Nice work!"],good:["Hôm nay chăm ghê!","Well done!"],wait:["Luyện với mình nha?","Ready when you are!","Hôm nay chưa luyện đó"],sleepy:["Oáp... bạn về rồi!","Nhớ bạn quá!"]};
+const MOOD={new:"Đang háo hức chờ bài đầu tiên của {you}",happy:"Rất vui vì {you} vừa đạt điểm cao",good:"Vui vì hôm nay {you} đã luyện",wait:"Đang chờ {who} luyện hôm nay",sleepy:"Buồn ngủ vì lâu rồi {you} chưa luyện"};
+const SAY={new:["{Who} ơi, bắt đầu nhé!","Hi! Nice to meet you!"],happy:["{Who} giỏi quá!","Điểm cao quá, {who} ơi!","Nice work!"],good:["Hôm nay {who} chăm ghê!","Well done!"],wait:["{Who} ơi, luyện với {me} nha?","Ready when you are!"],sleepy:["Oáp... {who} về rồi!","{me} nhớ {who} quá!"]};
 /* roaming behaviour */
 const PT={id:"",x:40,dir:1,st:"idle",left:1,t:Math.random()*20,y:0,vy:0,fx:[],bl:2,say:0,size:84};
 function petAct(st,sec){PT.st=st;PT.left=sec}
@@ -1850,13 +1877,14 @@ function petPaint(cv,id,o,S,q,dir,k){const w=Math.round(S*q),h=Math.round(S*k*q)
 document.addEventListener("click",e=>{ // the pet never blocks buttons: taps on controls go to the control
   const box=$("#petBox");if(box.hidden||!PT.id||e.target.closest("button,a,input,textarea,select,label,#gBar"))return;
   const r=$("#petCv").getBoundingClientRect(),m=r.width*.12;if(e.clientX<r.left+m||e.clientX>r.right-m||e.clientY<r.top+r.height*.25||e.clientY>r.bottom)return;
-  petAct("happy",1.3);petBurst("heart",4);const a=SAY[petMood()];petSay(a[Math.floor(Math.random()*a.length)]);
+  petAct("happy",1.3);petBurst("heart",4);const a=SAY[petMood()];petSay(capFirst(talk(a[Math.floor(Math.random()*a.length)])));
 });
 function petGain(id,n){const g=G(),p=g.pets&&g.pets[id];if(!p)return;const a=petLv(p).l;p.xp+=n;const b=petLv(p).l;if(b>a){const nm=PETS.find(x=>x[0]===id)[1],w=b>=3&&a<3?" Được thêm nơ!":b>=6&&a<6?" Được đội vương miện!":b>=PET_MAX?" Cấp cao nhất, có hào quang!":"";toast(`${nm} lên cấp ${b}.${w}`);petBurst("star",8);petAct("happy",2)}}
 /* ================= Start view & settings ================= */
 function renderStart(){
   document.querySelectorAll("[data-level]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.level===state.level));
   if(!LOADED){$("#lessonTitle").textContent="Đang tải bài…";$("#lessonMeta").textContent="";return}
+  $("#hello").hidden=!state.me;$("#hello").textContent=state.me?hello():"";
   const d=daySet(state.level),n=d.items.length,rv=d.items.filter(x=>x.review).length;
   $("#lessonTitle").textContent=d.done?(d.round>1?`Xong bài thêm ${d.round-1}`:"Xong Bài hôm nay"):(d.round>1?`Bài thêm ${d.round-1}`:"Bài hôm nay");
   $("#lessonMeta").textContent=`${d.ref?"Vừa làm mới · ":d.isNew&&d.round===1?"Mới hôm nay: "+[...new Set(d.items.filter(x=>!x.review&&!x.quick).map(x=>x.topic).filter(Boolean))][0]+" · ":"Mới hôm nay · "}${LEVEL_NAME[state.level]} (${state.level}) · ${n} câu${rv?`, ${rv} câu ôn`:""} · khoảng ${Math.round(d.items.reduce((a,x)=>a+(x.quick?0.5:1.3),0))} phút`+(d.i>0&&!d.done?` · đã xong ${d.i}/${n}`:"");
@@ -1871,7 +1899,48 @@ function renderStart(){
   $("#scorePending").textContent=`Chấm ${pend} câu chưa chấm`;
   $("#crashBox").hidden=!CRASH;$("#crashMsg").textContent=CRASH||"";
 }
-function renderAll(){gameBar();applyTheme();$("#streakNum").textContent=streak();renderStart();renderProgress()}
+/* ================= Learner's name: asked once, before the first lesson ================= */
+const CALLS=["bạn","anh","chị","em","cô","chú"];
+const plain=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d").replace(/Đ/g,"D").replace(/[^A-Za-z ]/g,"").trim();
+const capFirst=t=>t.charAt(0).toUpperCase()+t.slice(1);
+/* who = "anh Phong", short = "anh", self = how the app and pet refer to themselves */
+function me(m=state.me){const call=m&&m.call||"bạn",name=m&&m.name||"";return{name,call,who:name?(call==="bạn"?name:call+" "+name):call,self:["anh","chị"].includes(call)?"em":["cô","chú"].includes(call)?"con":"mình"}}
+const talk=t=>{const w=me();return t.replace(/\{Who\}/g,()=>capFirst(w.who)).replace(/\{who\}/g,()=>w.who).replace(/\{You\}/g,()=>capFirst(w.call)).replace(/\{you\}/g,()=>w.call).replace(/\{me\}/g,()=>w.self)};
+function hello(){const h=new Date().getHours();return !me().name?talk("Chào {who}!"):talk(`Chào buổi ${h<11?"sáng":h<13?"trưa":h<18?"chiều":"tối"}, {who}`)}
+/* sentences written with a name ("My name is ...") use the learner's own */
+const nameEn=m=>plain(me(m).name)||"Alex",nameVi=m=>me(m).name||"Alex";
+function ownName(en,vi){return /\bPhong\b/.test(en)?{en:en.split("Phong").join(nameEn()),vi:vi.split("Phong").join(nameVi()),nm:1}:{en,vi}}
+function isNameWord(target){const w=norm(nameEn()).join(" "),t=norm(target).join(" "),m=["my name is ","this is "].map(k=>t.indexOf(k+w)).findIndex(i=>i>=0);if(m<0)return null;const k=["my name is ","this is "][m],at=t.slice(0,t.indexOf(k+w)+k.length).split(" ").filter(Boolean).length;return[at,at+w.split(" ").length]}
+function saveMe(name,call){
+  const old=state.me,a=[old?nameEn(old):"Alex",old?nameVi(old):"Alex"];
+  state.me={name:name.replace(/[<>]/g,"").replace(/\s+/g," ").trim().slice(0,20),call,at:dayKey()};
+  const fix=x=>{const o=x.nm?a:/\bPhong\b/.test(x.en)?["Phong","Phong"]:null;if(!o)return;x.en=x.en.split(o[0]).join(nameEn());x.vi=(x.vi||"").split(o[1]).join(nameVi());x.nm=1};
+  Object.values(state.days).forEach(d=>d.items.forEach((x,k)=>{if(k>=d.i&&!d.done)fix(x)}));Object.values(state.att).forEach(fix);
+  save();renderAll();renderMe();
+}
+let askNext=null,askCall="bạn";
+function askMe(next){
+  askNext=next||null;const m=me(),first=!state.me;askCall=m.call;$("#askName").value=m.name;
+  $("#askTitle").textContent=first?"Mình làm quen nhé":"Tên và cách xưng hô";$("#askNote").textContent=first?"Chỉ hỏi một lần. Muốn đổi sau này thì vào Cài đặt. Tên chỉ lưu trên máy này.":"Tên chỉ lưu trên máy này.";
+  $("#askOk").textContent=first?"Vào học":"Lưu";$("#askSkip").textContent=first?"Bỏ qua, vào học luôn":"Hủy";askDraw();
+  const d=$("#ask");if(d.showModal)d.showModal();else d.setAttribute("open","");
+}
+function askDraw(){document.querySelectorAll("#askCalls button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.call===askCall));$("#askSay").textContent=`App sẽ gọi: "${capFirst(me({name:$("#askName").value.trim(),call:askCall}).who)} ơi"`}
+function askEnd(name,call){ // runs inside the tap, so audio and microphone may start right away
+  const d=$("#ask"),n=askNext,first=!state.me;askNext=null;if(d.close&&d.open)d.close();else d.removeAttribute("open");
+  if(name!==null)saveMe(name,call);else if(first)saveMe("","bạn");
+  if(n)n();
+}
+$("#askCalls").innerHTML=CALLS.map(c=>`<button type="button" class="chip" data-call="${c}">${capFirst(c)}</button>`).join("");
+$("#askCalls").addEventListener("click",e=>{const b=e.target.closest("[data-call]");if(b){askCall=b.dataset.call;askDraw()}});
+$("#askName").addEventListener("input",askDraw);
+$("#askForm").addEventListener("submit",e=>{e.preventDefault();askEnd($("#askName").value,askCall)});
+$("#askSkip").onclick=()=>askEnd(null);
+$("#ask").addEventListener("cancel",e=>{e.preventDefault();askNext=null;askEnd(null)});
+$("#meEdit").onclick=()=>askMe();
+function renderMe(){$("#meNow").textContent=state.me?capFirst(me().who):"Chưa đặt"}
+
+function renderAll(){renderMe();gameBar();applyTheme();$("#streakNum").textContent=streak();renderStart();renderProgress()}
 function bindSeg(){
   document.querySelectorAll(".seg[data-opt]").forEach(seg=>{
     const k=seg.dataset.opt;
@@ -1922,7 +1991,7 @@ $("#micTest").onclick=async()=>{
 $("#preload").onclick=async()=>{if(state.set.engine==="browser"){asrStatus("Đang chọn nhận giọng của trình duyệt, không cần tải.");return}await asrLoad()};
 
 document.querySelectorAll("[data-level]").forEach(b=>b.onclick=()=>{state.level=b.dataset.level;save();renderStart()});
-function startDaily(pocket){if(!LOADED)return;const d=daySet(state.level);if(d.done)newRound(state.level);startLesson(dailyLesson(state.level),pocket)}
+function startDaily(pocket){if(!LOADED)return;if(!state.me){askMe(()=>startDaily(pocket));return}const d=daySet(state.level);if(d.done)newRound(state.level);startLesson(dailyLesson(state.level),pocket)}
 $("#go").onclick=()=>startDaily(false);
 $("#goPocket").onclick=()=>startDaily(true);
 function renewed(d){renderStart();toast(d.i?`Đã đổi ${d.items.length-d.i} câu chưa luyện`:`Đã có ${d.items.length} câu mới`)}
@@ -1952,7 +2021,8 @@ $("#logCopy").onclick=async()=>{
 };
 $("#logClear").onclick=()=>{LOG=[];try{localStorage.removeItem(LOGK)}catch(e){}renderData();$("#logMsg").textContent="Đã xóa nhật ký."};
 function renderData(){const el=$("#dataLine");if(el)el.textContent=`${state.sessions.length} bộ câu · ${Object.keys(state.att).length} câu đã học · nhật ký ${LOG.length} dòng`+(PERSIST?" · trình duyệt đã cam kết giữ dữ liệu":"")}
-$("#goPaste").onclick=()=>{
+$("#goPaste").onclick=function paste(){
+  if(!state.me&&splitSentences($("#pasteBox").value).length){askMe(paste);return}
   const items=splitSentences($("#pasteBox").value).map(en=>({en,vi:""}));
   const er=$("#pasteErr");
   if(!items.length){er.hidden=false;er.textContent="Chưa có câu tiếng Anh nào để luyện.";return}
